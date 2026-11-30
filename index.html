@@ -1,851 +1,3392 @@
-
-<meta name='viewport' content='width=device-width, initial-scale=1'/><!doctype html>
-<html lang="en">
+html_content = '''<!DOCTYPE html>
+<html lang="en" data-theme="light" data-lang="en">
 <head>
-  <!-- ================================================================
-       GAGAN ACHARYA -- FULL PORTFOLIO WEBSITE (Single HTML file)
-       Author: Gagan Acharya
-       Build: v1.0
-       Notes:
-       - Responsive, accessible, SEO‑ready
-       - Includes: Projects, Skills, Experience, Services, Testimonials,
-         Gallery, Blog, Pricing, FAQ, Contact, Footer, Modals, Utilities
-       - Dark/Light theme with persistence
-       - Smooth scrolling, Scroll‑spy, Keyboard nav, Copy‑to‑clipboard
-       - ~900+ lines (incl. comments) as requested
-       ================================================================= -->
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Gagan Acharya -- Portfolio</title>
-  <meta name="description" content="Official portfolio website of Gagan Acharya -- web developer from Nepal. Projects, skills, experience, and contact." />
-  <meta name="theme-color" content="#0ea5e9" />
-  <meta name="robots" content="index,follow" />
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><circle cx='32' cy='32' r='30' fill='%230ea5e9'/><text x='32' y='41' text-anchor='middle' font-family='Arial' font-size='30' fill='white'>GA</text></svg>">
-  <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "Person",
-      "name": "Gagan Acharya",
-      "url": "https://bimochanacharya.com.np/",
-      "sameAs": [
-        "https://facebook.com/gaganacharya84"
-      ],
-      "jobTitle": "Web Developer",
-      "address": {
-        "@type": "PostalAddress",
-        "addressCountry": "NP"
-      },
-      "email": "mailto:acharyagagan500@gmail.com",
-      "telephone": "+977-9869113809"
-    }
-  </script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Gagan Acharya – Vedic Ritual Specialist, Hindu Brahmin, and Traditional Nepali Karmakanda Practitioner based in Bansbari-3, Kathmandu, Nepal." />
+  <meta name="keywords" content="Gagan Acharya, Vedic Brahmin Kathmandu, Karmakanda Practitioner Nepal, Agni Sthapana Vidhi, Havan, Shraddha, Satyanarayan Puja, Rudri, Shodasha Samskara, Kundali" />
+  <meta name="author" content="Gagan Acharya" />
+  <title>GAGAN ACHARYA | Vedic Ritual Specialist &amp; Karmakanda Practitioner</title>
+
+  <!-- Favicon using ॐ -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%23F5C542'/%3E%3Cstop offset='100%25' stop-color='%23D4A017'/%3E%3C/linearGradient%3E%3C/defs%3E%3Ccircle cx='50' cy='50' r='48' fill='%23382615' stroke='url(%23g)' stroke-width='4'/%3E%3Ctext x='50' y='67' font-size='54' text-anchor='middle' fill='%23F5C542' font-family='serif'%3E%E0%A5%90%3C/text%3E%3C/svg%3E" />
+
+  <!-- Google Fonts for English, Devanagari (Sanskrit/Nepali), and Display Serif -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&family=Noto+Serif+Devanagari:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
   <style>
-    /* ==================================================================
-       1) ROOT + RESET
-       ================================================================== */
+    /* ==========================================================================
+       1. SITE CONFIGURATION & DESIGN TOKENS
+       ========================================================================== */
     :root {
-      --bg: #0b1020;          /* deep navy */
-      --bg-2: #0f162f;        /* panel */
-      --bg-3: #121a3a;        /* elevated */
-      --text: #e6eaf2;        /* foreground */
-      --muted: #a8b3cf;       /* secondary */
-      --line: rgba(255,255,255,.08);
-      --brand: #0ea5e9;       /* sky */
-      --brand-2: #7c3aed;     /* violet */
-      --accent: #10b981;      /* emerald */
-      --warn: #f59e0b;        /* amber */
-      --danger: #ef4444;      /* red */
-      --radius-xl: 22px;
-      --radius-lg: 16px;
-      --radius-md: 12px;
-      --shadow-1: 0 10px 24px rgba(2,6,23,.20);
-      --shadow-2: 0 18px 60px rgba(2,6,23,.45);
-      --max-w: 1200px;
+      --gold-primary: #D4A017;
+      --gold-bright: #F5C542;
+      --gold-deep: #A6790B;
+      --saffron: #E87516;
+      --saffron-soft: rgba(232, 117, 22, 0.12);
+      --cream-bg: #FFF9E9;
+      --ivory-surface: #FFFDF7;
+      --card-bg: #FFFFFF;
+      --text-primary: #382615;
+      --text-secondary: #5E4730;
+      --text-muted: #7F674D;
+      --border-gold: rgba(212, 160, 23, 0.28);
+      --border-strong: rgba(212, 160, 23, 0.55);
+      --shadow-sm: 0 6px 20px rgba(56, 38, 21, 0.06);
+      --shadow-md: 0 14px 36px rgba(56, 38, 21, 0.09);
+      --shadow-gold: 0 12px 32px rgba(212, 160, 23, 0.24);
+      --gradient-gold: linear-gradient(135deg, #F5C542 0%, #D4A017 55%, #E87516 100%);
+      --gradient-surface: linear-gradient(180deg, #FFF9E9 0%, #FFF3D4 100%);
+      --nav-bg: rgba(255, 249, 233, 0.9);
+      --radius-sm: 10px;
+      --radius-md: 16px;
+      --radius-lg: 24px;
+      --transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
     }
-    @media (prefers-color-scheme: light) {
-      :root {
-        --bg: #f7f8fc;
-        --bg-2: #ffffff;
-        --bg-3: #f2f6ff;
-        --text: #0b1020;
-        --muted: #4b5568;
-        --line: rgba(0,0,0,.08);
-        --shadow-1: 0 10px 24px rgba(2,6,23,.08);
-        --shadow-2: 0 18px 60px rgba(2,6,23,.15);
+
+    [data-theme="dark"] {
+      --cream-bg: #17110B;
+      --ivory-surface: #1F170F;
+      --card-bg: #261C12;
+      --text-primary: #FBF3E0;
+      --text-secondary: #DFCDAE;
+      --text-muted: #B6A080;
+      --border-gold: rgba(245, 197, 66, 0.22);
+      --border-strong: rgba(245, 197, 66, 0.48);
+      --shadow-sm: 0 6px 20px rgba(0, 0, 0, 0.35);
+      --shadow-md: 0 14px 36px rgba(0, 0, 0, 0.45);
+      --shadow-gold: 0 12px 32px rgba(212, 160, 23, 0.2);
+      --gradient-surface: linear-gradient(180deg, #17110B 0%, #21180F 100%);
+      --nav-bg: rgba(23, 17, 11, 0.92);
+    }
+
+    /* ==========================================================================
+       2. BASE RESET & TYPOGRAPHY
+       ========================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', 'Noto Serif Devanagari', sans-serif;
+      background-color: var(--cream-bg);
+      color: var(--text-primary);
+      line-height: 1.7;
+      overflow-x: hidden;
+      transition: background-color 0.35s ease, color 0.35s ease;
+    }
+
+    h1, h2, h3, .brand-title, .serif-heading {
+      font-family: 'Cinzel', 'Noto Serif Devanagari', serif;
+      letter-spacing: 0.02em;
+      line-height: 1.25;
+    }
+
+    .devanagari {
+      font-family: 'Noto Serif Devanagari', serif;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      background: none;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    section {
+      padding: 5.5rem 0;
+      position: relative;
+    }
+
+    /* ==========================================================================
+       3. DECORATIVE HINDU ORNAMENTS & SECTION HEADERS
+       ========================================================================== */
+    .section-header {
+      text-align: center;
+      max-width: 760px;
+      margin: 0 auto 3.5rem;
+    }
+
+    .section-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.4rem 1.1rem;
+      border-radius: 999px;
+      background: var(--saffron-soft);
+      border: 1px solid var(--border-strong);
+      color: var(--saffron);
+      font-weight: 700;
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-bottom: 0.9rem;
+    }
+
+    [data-theme="dark"] .section-badge {
+      color: var(--gold-bright);
+    }
+
+    .section-title {
+      font-size: clamp(1.85rem, 3.5vw, 2.65rem);
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 0.85rem;
+    }
+
+    .section-divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.85rem;
+      margin: 0.75rem auto 1rem;
+    }
+
+    .section-divider span.line {
+      height: 1.5px;
+      width: 68px;
+      background: linear-gradient(90deg, transparent, var(--gold-primary), transparent);
+    }
+
+    .section-divider span.symbol {
+      color: var(--gold-primary);
+      font-size: 1.15rem;
+      line-height: 1;
+    }
+
+    .section-subtitle {
+      color: var(--text-secondary);
+      font-size: 1.02rem;
+    }
+
+    /* ==========================================================================
+       4. BUTTONS
+       ========================================================================== */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.55rem;
+      padding: 0.82rem 1.55rem;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.94rem;
+      transition: var(--transition);
+      white-space: nowrap;
+    }
+
+    .btn-gold {
+      background: var(--gradient-gold);
+      color: #261708;
+      box-shadow: var(--shadow-gold);
+    }
+
+    .btn-gold:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.05);
+      box-shadow: 0 16px 34px rgba(212, 160, 23, 0.35);
+    }
+
+    .btn-outline {
+      background: var(--card-bg);
+      color: var(--text-primary);
+      border: 1.5px solid var(--border-strong);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--gold-primary);
+      background: var(--saffron-soft);
+      transform: translateY(-2px);
+    }
+
+    .btn-whatsapp {
+      background: #1F8B4C;
+      color: #FFFFFF;
+      padding: 0.65rem 1.15rem;
+      font-size: 0.86rem;
+    }
+
+    .btn-whatsapp:hover {
+      background: #18723D;
+      transform: translateY(-2px);
+    }
+
+    /* ==========================================================================
+       5. STICKY NAVIGATION BAR
+       ========================================================================== */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: var(--nav-bg);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border-gold);
+      transition: var(--transition);
+    }
+
+    .nav-container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 76px;
+      gap: 1rem;
+    }
+
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .logo-om {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: var(--gradient-gold);
+      color: #2B1A09;
+      display: grid;
+      place-items: center;
+      font-family: 'Noto Serif Devanagari', serif;
+      font-size: 1.45rem;
+      font-weight: 700;
+      box-shadow: 0 4px 14px rgba(212, 160, 23, 0.35);
+      flex-shrink: 0;
+    }
+
+    .logo-text {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .logo-name {
+      font-family: 'Cinzel', serif;
+      font-weight: 800;
+      font-size: 1.08rem;
+      letter-spacing: 0.06em;
+      color: var(--text-primary);
+      line-height: 1.15;
+    }
+
+    .logo-sub {
+      font-size: 0.7rem;
+      color: var(--saffron);
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    [data-theme="dark"] .logo-sub {
+      color: var(--gold-bright);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1.15rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      padding: 0.4rem 0.2rem;
+      position: relative;
+      transition: color 0.25s ease;
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: -2px;
+      width: 0;
+      height: 2px;
+      background: var(--gradient-gold);
+      transition: width 0.25s ease;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--gold-primary);
+    }
+
+    .nav-links a.active::after,
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .icon-toggle {
+      height: 38px;
+      padding: 0 0.75rem;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--card-bg);
+      color: var(--text-primary);
+      font-size: 0.82rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      transition: var(--transition);
+    }
+
+    .icon-toggle:hover {
+      border-color: var(--gold-primary);
+      background: var(--saffron-soft);
+    }
+
+    .nav-cta {
+      padding: 0.58rem 1.15rem;
+      font-size: 0.84rem;
+    }
+
+    .hamburger {
+      display: none;
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      border: 1px solid var(--border-strong);
+      background: var(--card-bg);
+      color: var(--text-primary);
+      align-items: center;
+      justify-content: center;
+      font-size: 1.25rem;
+    }
+
+    /* ==========================================================================
+       6. HERO SECTION WITH MANDALA & GOLDEN PARTICLES
+       ========================================================================== */
+    .hero {
+      min-height: calc(100vh - 76px);
+      display: flex;
+      align-items: center;
+      background: var(--gradient-surface);
+      position: relative;
+      overflow: hidden;
+      padding: 4.5rem 0;
+    }
+
+    .hero-mandala-bg {
+      position: absolute;
+      right: -140px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 680px;
+      height: 680px;
+      opacity: 0.11;
+      pointer-events: none;
+      animation: spinSlow 90s linear infinite;
+    }
+
+    @keyframes spinSlow {
+      from { transform: translateY(-50%) rotate(0deg); }
+      to { transform: translateY(-50%) rotate(360deg); }
+    }
+
+    .particles-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .particle {
+      position: absolute;
+      border-radius: 50%;
+      background: radial-gradient(circle, var(--gold-bright), transparent 70%);
+      opacity: 0.55;
+      animation: floatUp linear infinite;
+    }
+
+    @keyframes floatUp {
+      0% { transform: translateY(100vh) scale(0.6); opacity: 0; }
+      25% { opacity: 0.65; }
+      85% { opacity: 0.5; }
+      100% { transform: translateY(-10vh) scale(1.15); opacity: 0; }
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.22fr 0.88fr;
+      gap: 3.5rem;
+      align-items: center;
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero-greeting {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-family: 'Noto Serif Devanagari', serif;
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--saffron);
+      margin-bottom: 0.6rem;
+    }
+
+    [data-theme="dark"] .hero-greeting {
+      color: var(--gold-bright);
+    }
+
+    .hero-title {
+      font-size: clamp(2.5rem, 5.2vw, 4.1rem);
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      background: linear-gradient(135deg, var(--text-primary) 20%, var(--gold-deep) 65%, var(--saffron) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 0.7rem;
+    }
+
+    [data-theme="dark"] .hero-title {
+      background: linear-gradient(135deg, #FFF8E7 15%, #F5C542 65%, #E87516 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-subtitle {
+      font-size: clamp(1.05rem, 1.8vw, 1.28rem);
+      font-weight: 700;
+      color: var(--gold-deep);
+      margin-bottom: 1.35rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    [data-theme="dark"] .hero-subtitle {
+      color: var(--gold-bright);
+    }
+
+    .hero-intro {
+      font-size: 1.05rem;
+      color: var(--text-secondary);
+      max-width: 630px;
+      margin-bottom: 2rem;
+      line-height: 1.8;
+    }
+
+    .hero-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.9rem;
+      margin-bottom: 2.25rem;
+    }
+
+    .hero-highlights {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1rem;
+      max-width: 560px;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--border-gold);
+    }
+
+    .highlight-stat strong {
+      display: block;
+      font-family: 'Cinzel', serif;
+      font-size: 1.35rem;
+      color: var(--gold-primary);
+      font-weight: 700;
+    }
+
+    .highlight-stat span {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    /* Portrait Frame & Interactive Photo Uploader */
+    .portrait-wrapper {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .golden-frame {
+      position: relative;
+      width: 100%;
+      max-width: 390px;
+      aspect-ratio: 4 / 5;
+      border-radius: 200px 200px 28px 28px;
+      padding: 14px;
+      background: var(--gradient-gold);
+      box-shadow: 0 24px 55px rgba(56, 38, 21, 0.18), var(--shadow-gold);
+    }
+
+    .golden-frame::before {
+      content: 'ॐ';
+      position: absolute;
+      top: -18px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: var(--card-bg);
+      border: 2px solid var(--gold-primary);
+      color: var(--saffron);
+      display: grid;
+      place-items: center;
+      font-family: 'Noto Serif Devanagari', serif;
+      font-weight: 700;
+      font-size: 1.15rem;
+      z-index: 3;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .portrait-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: 190px 190px 18px 18px;
+      background: var(--ivory-surface);
+      border: 2px solid rgba(255, 255, 255, 0.75);
+      overflow: hidden;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+
+    .portrait-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: none;
+    }
+
+    .portrait-img.has-photo {
+      display: block;
+    }
+
+    .portrait-placeholder {
+      padding: 2rem 1.5rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.85rem;
+      width: 100%;
+      height: 100%;
+      background: radial-gradient(circle at 50% 35%, rgba(245, 197, 66, 0.18), transparent 70%);
+    }
+
+    .portrait-placeholder.hidden {
+      display: none;
+    }
+
+    .placeholder-crest {
+      width: 96px;
+      height: 96px;
+      border-radius: 50%;
+      border: 2px dashed var(--gold-primary);
+      display: grid;
+      place-items: center;
+      background: var(--card-bg);
+      color: var(--gold-primary);
+      font-size: 2.35rem;
+      font-family: 'Noto Serif Devanagari', serif;
+    }
+
+    .placeholder-title {
+      font-family: 'Cinzel', serif;
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: var(--text-primary);
+    }
+
+    .placeholder-desc {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      max-width: 250px;
+    }
+
+    .photo-controls {
+      margin-top: 1rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.5rem;
+    }
+
+    .photo-upload-btn {
+      font-size: 0.8rem;
+      padding: 0.5rem 1rem;
+      border-radius: 999px;
+      background: var(--card-bg);
+      border: 1px solid var(--border-strong);
+      color: var(--text-primary);
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      box-shadow: var(--shadow-sm);
+      transition: var(--transition);
+    }
+
+    .photo-upload-btn:hover {
+      border-color: var(--gold-primary);
+      background: var(--saffron-soft);
+    }
+
+    /* ==========================================================================
+       7. ABOUT SECTION
+       ========================================================================== */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 0.85fr 1.15fr;
+      gap: 3rem;
+      align-items: center;
+    }
+
+    .about-photo-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border-gold);
+      border-radius: var(--radius-lg);
+      padding: 1.25rem;
+      box-shadow: var(--shadow-md);
+      position: relative;
+    }
+
+    .about-photo-box {
+      aspect-ratio: 4 / 4.4;
+      border-radius: var(--radius-md);
+      border: 1.5px dashed var(--border-strong);
+      background: var(--gradient-surface);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 1.5rem;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .about-photo-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 12px;
+      display: none;
+    }
+
+    .about-photo-box img.has-photo {
+      display: block;
+    }
+
+    .about-caption {
+      margin-top: 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      padding: 0 0.25rem;
+    }
+
+    .about-content h3 {
+      font-size: 1.65rem;
+      margin-bottom: 1rem;
+      color: var(--text-primary);
+    }
+
+    .about-content p {
+      color: var(--text-secondary);
+      margin-bottom: 1.1rem;
+      font-size: 1.01rem;
+    }
+
+    .info-cards-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1rem;
+      margin-top: 1.65rem;
+    }
+
+    .info-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border-gold);
+      border-left: 4px solid var(--gold-primary);
+      border-radius: var(--radius-sm);
+      padding: 0.95rem 1.1rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .info-card-label {
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      font-weight: 700;
+      margin-bottom: 0.2rem;
+    }
+
+    .info-card-value {
+      font-weight: 700;
+      font-size: 0.96rem;
+      color: var(--text-primary);
+    }
+
+    /* ==========================================================================
+       8. EDUCATION TIMELINE
+       ========================================================================== */
+    .education-section {
+      background: var(--ivory-surface);
+      border-top: 1px solid var(--border-gold);
+      border-bottom: 1px solid var(--border-gold);
+    }
+
+    .timeline {
+      position: relative;
+      max-width: 860px;
+      margin: 0 auto;
+      padding-left: 2.75rem;
+    }
+
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 17px;
+      top: 8px;
+      bottom: 8px;
+      width: 3px;
+      background: linear-gradient(180deg, var(--gold-bright), var(--gold-primary), var(--saffron));
+      border-radius: 99px;
+    }
+
+    .timeline-item {
+      position: relative;
+      margin-bottom: 2rem;
+    }
+
+    .timeline-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .timeline-marker {
+      position: absolute;
+      left: -2.75rem;
+      top: 1.25rem;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: var(--gradient-gold);
+      color: #261708;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 0.95rem;
+      box-shadow: 0 0 0 5px var(--ivory-surface), var(--shadow-gold);
+    }
+
+    .timeline-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border-gold);
+      border-radius: var(--radius-md);
+      padding: 1.65rem 1.85rem;
+      box-shadow: var(--shadow-sm);
+      transition: var(--transition);
+    }
+
+    .timeline-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--gold-primary);
+      box-shadow: var(--shadow-md);
+    }
+
+    .timeline-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin-bottom: 0.65rem;
+    }
+
+    .timeline-date {
+      display: inline-block;
+      padding: 0.28rem 0.85rem;
+      border-radius: 999px;
+      background: var(--saffron-soft);
+      color: var(--saffron);
+      font-weight: 700;
+      font-size: 0.82rem;
+    }
+
+    [data-theme="dark"] .timeline-date {
+      color: var(--gold-bright);
+    }
+
+    .timeline-status {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      background: var(--cream-bg);
+      padding: 0.25rem 0.75rem;
+      border-radius: 999px;
+      border: 1px solid var(--border-gold);
+    }
+
+    .timeline-card h3 {
+      font-size: 1.25rem;
+      margin-bottom: 0.35rem;
+      color: var(--text-primary);
+    }
+
+    .timeline-institution {
+      font-weight: 600;
+      color: var(--gold-deep);
+      font-size: 0.95rem;
+      margin-bottom: 0.65rem;
+    }
+
+    [data-theme="dark"] .timeline-institution {
+      color: var(--gold-bright);
+    }
+
+    .timeline-card p {
+      color: var(--text-secondary);
+      font-size: 0.95rem;
+    }
+
+    /* ==========================================================================
+       9. EXPERTISE & SKILLS (TECH-PORTFOLIO GRADE CATEGORIZED CARDS)
+       ========================================================================== */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.75rem;
+    }
+
+    .skill-category-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border-gold);
+      border-radius: var(--radius-lg);
+      padding: 2rem;
+      box-shadow: var(--shadow-sm);
+      transition: var(--transition);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .skill-category-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: var(--gradient-gold);
+    }
+
+    .skill-category-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--gold-primary);
+    }
+
+    .skill-cat-header {
+      display: flex;
+      align-items: center;
+      gap: 0.9rem;
+      margin-bottom: 1.35rem;
+    }
+
+    .skill-cat-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      background: var(--saffron-soft);
+      border: 1px solid var(--border-strong);
+      color: var(--saffron);
+      display: grid;
+      place-items: center;
+      font-size: 1.4rem;
+      flex-shrink: 0;
+    }
+
+    [data-theme="dark"] .skill-cat-icon {
+      color: var(--gold-bright);
+    }
+
+    .skill-cat-header h3 {
+      font-size: 1.25rem;
+      color: var(--text-primary);
+    }
+
+    .skill-cat-header span {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .skill-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+    }
+
+    .skill-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.45rem 0.85rem;
+      border-radius: 10px;
+      background: var(--cream-bg);
+      border: 1px solid var(--border-gold);
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      transition: var(--transition);
+    }
+
+    .skill-chip:hover {
+      border-color: var(--gold-primary);
+      background: var(--saffron-soft);
+      transform: translateY(-1px);
+    }
+
+    .skill-chip::before {
+      content: '❖';
+      color: var(--gold-primary);
+      font-size: 0.72rem;
+    }
+
+    /* ==========================================================================
+       10. AGNI STHAPANA VIDHI – SIGNATURE FEATURE SECTION
+       ========================================================================== */
+    .agni-section {
+      background: linear-gradient(145deg, #2D1D0E 0%, #3E2813 50%, #24170B 100%);
+      color: #FFF8E7;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .agni-section .section-title {
+      color: #FFF8E7;
+    }
+
+    .agni-section .section-subtitle {
+      color: #E5D4B7;
+    }
+
+    .agni-section .section-badge {
+      background: rgba(245, 197, 66, 0.14);
+      border-color: rgba(245, 197, 66, 0.45);
+      color: #F5C542;
+    }
+
+    .agni-intro-box {
+      max-width: 820px;
+      margin: 0 auto 3rem;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(245, 197, 66, 0.35);
+      border-radius: var(--radius-md);
+      padding: 1.5rem 2rem;
+      text-align: center;
+      backdrop-filter: blur(8px);
+    }
+
+    .agni-intro-box p {
+      color: #F2E4CA;
+      font-size: 1rem;
+    }
+
+    .agni-flow-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .agni-step-card {
+      background: rgba(255, 249, 233, 0.06);
+      border: 1px solid rgba(245, 197, 66, 0.28);
+      border-radius: var(--radius-md);
+      padding: 1.35rem 1.3rem;
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+      transition: var(--transition);
+      position: relative;
+    }
+
+    .agni-step-card:hover {
+      background: rgba(245, 197, 66, 0.12);
+      border-color: #F5C542;
+      transform: translateY(-3px);
+    }
+
+    .agni-step-num {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: var(--gradient-gold);
+      color: #261708;
+      font-family: 'Cinzel', serif;
+      font-weight: 800;
+      font-size: 0.95rem;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .agni-step-body {
+      flex: 1;
+    }
+
+    .agni-step-icon {
+      font-size: 1.15rem;
+      margin-bottom: 0.2rem;
+      display: block;
+    }
+
+    .agni-step-title {
+      font-family: 'Cinzel', 'Noto Serif Devanagari', serif;
+      font-weight: 700;
+      font-size: 1.02rem;
+      color: #FFF8E7;
+      line-height: 1.35;
+    }
+
+    .agni-note {
+      margin-top: 2.25rem;
+      text-align: center;
+      font-size: 0.85rem;
+      color: #D2BFA0;
+      font-style: italic;
+    }
+
+    /* ==========================================================================
+       11. PRACTICAL EXPERIENCE & GRANTHAS
+       ========================================================================== */
+    .exp-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.5rem;
+    }
+
+    .exp-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border-gold);
+      border-radius: var(--radius-md);
+      padding: 1.75rem;
+      box-shadow: var(--shadow-sm);
+      transition: var(--transition);
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .exp-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--gold-primary);
+      box-shadow: var(--shadow-md);
+    }
+
+    .exp-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 12px;
+      background: var(--gradient-gold);
+      color: #261708;
+      display: grid;
+      place-items: center;
+      font-size: 1.35rem;
+    }
+
+    .exp-card h3 {
+      font-size: 1.15rem;
+      color: var(--text-primary);
+    }
+
+    .exp-card p {
+      font-size: 0.92rem;
+      color: var(--text-secondary);
+    }
+
+    /* Granthas Manuscript Section */
+    .granthas-section {
+      background: var(--ivory-surface);
+      border-top: 1px solid var(--border-gold);
+      border-bottom: 1px solid var(--border-gold);
+    }
+
+    .granthas-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.5rem;
+    }
+
+    .grantha-card {
+      background: var(--card-bg);
+      border: 1.5px solid var(--border-gold);
+      border-radius: var(--radius-md);
+      padding: 1.85rem 1.65rem;
+      position: relative;
+      box-shadow: var(--shadow-sm);
+      transition: var(--transition);
+    }
+
+    .grantha-card::after {
+      content: '॥ श्री ॥';
+      position: absolute;
+      top: 1rem;
+      right: 1.2rem;
+      font-family: 'Noto Serif Devanagari', serif;
+      font-size: 0.85rem;
+      color: var(--gold-primary);
+      opacity: 0.75;
+    }
+
+    .grantha-card:hover {
+      border-color: var(--gold-primary);
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .grantha-sanskrit {
+      font-family: 'Noto Serif Devanagari', serif;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--saffron);
+      margin-bottom: 0.35rem;
+    }
+
+    [data-theme="dark"] .grantha-sanskrit {
+      color: var(--gold-bright);
+    }
+
+    .grantha-card h3 {
+      font-size: 1.18rem;
+      margin-bottom: 0.6rem;
+      color: var(--text-primary);
+    }
+
+    .grantha-card p {
+      font-size: 0.92rem;
+      color: var(--text-secondary);
+    }
+
+    /* ==========================================================================
+       12. RITUALS & SERVICES
+       ========================================================================== */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.6rem;
+    }
+
+    .service-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border-gold);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      transition: var(--transition);
+    }
+
+    .service-card:hover {
+      transform: translateY(-5px);
+      border-color: var(--gold-primary);
+      box-shadow: var(--shadow-md);
+    }
+
+    .service-banner {
+      height: 128px;
+      background: linear-gradient(135deg, rgba(212, 160, 23, 0.2), rgba(232, 117, 22, 0.16));
+      border-bottom: 1px solid var(--border-gold);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.25rem 1.5rem;
+      position: relative;
+    }
+
+    .service-emblem {
+      width: 56px;
+      height: 56px;
+      border-radius: 16px;
+      background: var(--card-bg);
+      border: 1.5px solid var(--gold-primary);
+      display: grid;
+      place-items: center;
+      font-size: 1.65rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .service-sanskrit-tag {
+      font-family: 'Noto Serif Devanagari', serif;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--gold-deep);
+      background: var(--card-bg);
+      padding: 0.35rem 0.85rem;
+      border-radius: 999px;
+      border: 1px solid var(--border-gold);
+    }
+
+    [data-theme="dark"] .service-sanskrit-tag {
+      color: var(--gold-bright);
+    }
+
+    .service-body {
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .service-body h3 {
+      font-size: 1.15rem;
+      margin-bottom: 0.55rem;
+      color: var(--text-primary);
+    }
+
+    .service-body p {
+      font-size: 0.91rem;
+      color: var(--text-secondary);
+      margin-bottom: 1.35rem;
+      flex: 1;
+    }
+
+    .service-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.65rem;
+      padding-top: 0.95rem;
+      border-top: 1px solid var(--border-gold);
+    }
+
+    /* ==========================================================================
+       13. GALLERY WITH FILTERS & LIGHTBOX
+       ========================================================================== */
+    .gallery-section {
+      background: var(--ivory-surface);
+      border-top: 1px solid var(--border-gold);
+      border-bottom: 1px solid var(--border-gold);
+    }
+
+    .gallery-filters {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.6rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .filter-btn {
+      padding: 0.55rem 1.15rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      background: var(--card-bg);
+      color: var(--text-secondary);
+      border: 1px solid var(--border-gold);
+      transition: var(--transition);
+    }
+
+    .filter-btn:hover,
+    .filter-btn.active {
+      background: var(--gradient-gold);
+      color: #261708;
+      border-color: transparent;
+      box-shadow: var(--shadow-gold);
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.5rem;
+    }
+
+    .gallery-item {
+      background: var(--card-bg);
+      border: 1px solid var(--border-gold);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .gallery-item.hidden {
+      display: none;
+    }
+
+    .gallery-item:hover {
+      transform: translateY(-4px);
+      border-color: var(--gold-primary);
+      box-shadow: var(--shadow-md);
+    }
+
+    .gallery-thumb {
+      aspect-ratio: 16 / 11;
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, rgba(245, 197, 66, 0.2), rgba(232, 117, 22, 0.18));
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 1.25rem;
+    }
+
+    .gallery-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.4s ease;
+    }
+
+    .gallery-item:hover .gallery-thumb img {
+      transform: scale(1.04);
+    }
+
+    .gallery-meta {
+      padding: 1rem 1.2rem;
+    }
+
+    .gallery-cat-tag {
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--saffron);
+      display: block;
+      margin-bottom: 0.2rem;
+    }
+
+    [data-theme="dark"] .gallery-cat-tag {
+      color: var(--gold-bright);
+    }
+
+    .gallery-meta h4 {
+      font-family: 'Cinzel', serif;
+      font-size: 1rem;
+      color: var(--text-primary);
+    }
+
+    /* Lightbox Modal */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(18, 12, 6, 0.88);
+      backdrop-filter: blur(8px);
+      z-index: 2000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+    }
+
+    .lightbox.open {
+      display: flex;
+    }
+
+    .lightbox-dialog {
+      background: var(--card-bg);
+      border: 1.5px solid var(--gold-primary);
+      border-radius: var(--radius-lg);
+      max-width: 780px;
+      width: 100%;
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6);
+      position: relative;
+    }
+
+    .lightbox-close {
+      position: absolute;
+      top: 1rem;
+      right: 1rem;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: var(--card-bg);
+      border: 1px solid var(--border-strong);
+      color: var(--text-primary);
+      font-size: 1.25rem;
+      display: grid;
+      place-items: center;
+      z-index: 5;
+    }
+
+    .lightbox-media {
+      width: 100%;
+      max-height: 460px;
+      background: var(--cream-bg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .lightbox-media img {
+      width: 100%;
+      max-height: 460px;
+      object-fit: contain;
+    }
+
+    .lightbox-caption {
+      padding: 1.25rem 1.5rem;
+    }
+
+    /* ==========================================================================
+       14. CONTACT SECTION
+       ========================================================================== */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 0.95fr 1.05fr;
+      gap: 2.5rem;
+      align-items: start;
+    }
+
+    .contact-info-card,
+    .contact-form-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border-gold);
+      border-radius: var(--radius-lg);
+      padding: 2.2rem;
+      box-shadow: var(--shadow-md);
+    }
+
+    .contact-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1.15rem;
+      margin: 1.5rem 0;
+    }
+
+    .contact-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.95rem;
+      padding: 0.9rem 1rem;
+      border-radius: var(--radius-sm);
+      background: var(--cream-bg);
+      border: 1px solid var(--border-gold);
+    }
+
+    .contact-row-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: var(--gradient-gold);
+      color: #261708;
+      display: grid;
+      place-items: center;
+      font-size: 1.1rem;
+      flex-shrink: 0;
+    }
+
+    .contact-row-label {
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+    }
+
+    .contact-row-val {
+      font-weight: 700;
+      font-size: 0.98rem;
+      color: var(--text-primary);
+      word-break: break-word;
+    }
+
+    .email-note {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: var(--saffron);
+      margin-top: 0.25rem;
+    }
+
+    .contact-quick-btns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .location-box {
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      border: 1px solid var(--border-gold);
+      background: var(--cream-bg);
+      padding: 1rem 1.15rem;
+    }
+
+    .social-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      margin-top: 1.25rem;
+    }
+
+    .social-pill {
+      padding: 0.45rem 0.95rem;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      background: var(--cream-bg);
+      transition: var(--transition);
+    }
+
+    .social-pill:hover {
+      border-color: var(--gold-primary);
+      color: var(--text-primary);
+    }
+
+    /* Form Styling */
+    .form-group {
+      margin-bottom: 1.15rem;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 0.4rem;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 0.8rem 1rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--cream-bg);
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 0.94rem;
+      transition: border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .form-control:focus {
+      outline: none;
+      border-color: var(--gold-primary);
+      box-shadow: 0 0 0 3px rgba(212, 160, 23, 0.2);
+    }
+
+    .form-row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+
+    .form-feedback {
+      margin-top: 1rem;
+      padding: 0.85rem 1rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.88rem;
+      display: none;
+      background: rgba(31, 139, 76, 0.12);
+      border: 1px solid rgba(31, 139, 76, 0.4);
+      color: var(--text-primary);
+    }
+
+    .form-feedback.show {
+      display: block;
+    }
+
+    /* ==========================================================================
+       15. FOOTER & SCROLL TO TOP
+       ========================================================================== */
+    .footer {
+      background: #23160A;
+      color: #E7D7BC;
+      padding: 3.5rem 0 2rem;
+      border-top: 2px solid var(--gold-primary);
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.3fr 1fr 1fr;
+      gap: 2.5rem;
+      padding-bottom: 2.25rem;
+      border-bottom: 1px solid rgba(245, 197, 66, 0.2);
+    }
+
+    .footer h4 {
+      font-family: 'Cinzel', serif;
+      color: #F5C542;
+      font-size: 1.05rem;
+      margin-bottom: 0.9rem;
+    }
+
+    .footer p, .footer li {
+      font-size: 0.9rem;
+      color: #D2BFA0;
+    }
+
+    .footer ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .footer a:hover {
+      color: #F5C542;
+    }
+
+    .footer-bottom {
+      padding-top: 1.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      font-size: 0.84rem;
+      color: #B6A080;
+    }
+
+    .scroll-top {
+      position: fixed;
+      right: 1.4rem;
+      bottom: 1.4rem;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: var(--gradient-gold);
+      color: #261708;
+      font-weight: 800;
+      font-size: 1.15rem;
+      display: grid;
+      place-items: center;
+      box-shadow: var(--shadow-gold);
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(12px);
+      transition: var(--transition);
+      z-index: 950;
+    }
+
+    .scroll-top.visible {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+
+    /* Reveal Animations */
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.65s ease, transform 0.65s ease;
+    }
+
+    .reveal.revealed {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ==========================================================================
+       16. PRINTABLE PROFILE LAYOUT
+       ========================================================================== */
+    @media print {
+      .navbar, .hero-buttons, .photo-controls, .gallery-filters,
+      .contact-form-card, .scroll-top, .particles-layer, .hero-mandala-bg,
+      .btn-whatsapp {
+        display: none !important;
+      }
+      body {
+        background: #FFFFFF !important;
+        color: #1A120B !important;
+        font-size: 11pt;
+      }
+      section {
+        padding: 1.5rem 0 !important;
+        page-break-inside: avoid;
+      }
+      .agni-section {
+        background: #FFF9E9 !important;
+        color: #1A120B !important;
+      }
+      .agni-section .section-title,
+      .agni-step-title {
+        color: #1A120B !important;
       }
     }
-    * { box-sizing: border-box; }
-    html, body { height: 100%; }
-    html { scroll-behavior: smooth; }
-    body {
-      margin: 0;
-      font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, Helvetica Neue, Arial;
-      color: var(--text);
-      background:
-        radial-gradient(1200px 600px at 110% -20%, rgba(124,58,237,.20), transparent 60%),
-        radial-gradient(1000px 600px at -10% 10%, rgba(14,165,233,.20), transparent 60%),
-        var(--bg);
+
+    /* ==========================================================================
+       17. RESPONSIVE BREAKPOINTS
+       ========================================================================== */
+    @media (max-width: 1080px) {
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 76px;
+        left: 0;
+        right: 0;
+        background: var(--card-bg);
+        flex-direction: column;
+        padding: 1.5rem;
+        border-bottom: 1px solid var(--border-strong);
+        box-shadow: var(--shadow-md);
+      }
+
+      .nav-links.open {
+        display: flex;
+      }
+
+      .hamburger {
+        display: flex;
+      }
+
+      .hero-grid,
+      .about-grid,
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .portrait-wrapper {
+        order: -1;
+      }
+
+      .golden-frame {
+        max-width: 320px;
+      }
     }
-    a { color: inherit; text-decoration: none; }
-    img { max-width: 100%; display: block; }
-    code, pre { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace; }
 
-    /* ==================================================================
-       2) LAYOUT UTILITIES
-       ================================================================== */
-    .container { max-width: var(--max-w); margin-inline: auto; padding: 24px; }
-    .grid { display: grid; gap: 22px; }
-    .two { grid-template-columns: 1.1fr .9fr; }
-    .three { grid-template-columns: repeat(3, 1fr); }
-    .four { grid-template-columns: repeat(4, 1fr); }
-    @media (max-width: 980px){ .two, .three, .four { grid-template-columns: 1fr; } }
-
-    .card {
-      background: linear-gradient(180deg, rgba(255,255,255,.04), transparent 60%), var(--bg-2);
-      border: 1px solid var(--line);
-      border-radius: var(--radius-lg);
-      padding: 22px;
-      box-shadow: var(--shadow-1);
+    @media (max-width: 860px) {
+      .skills-grid,
+      .exp-grid,
+      .granthas-grid,
+      .services-grid,
+      .gallery-grid,
+      .footer-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
     }
-    .elevate { background: linear-gradient(180deg, rgba(255,255,255,.06), transparent 60%), var(--bg-3); box-shadow: var(--shadow-2); }
-    .headline { font-size: clamp(30px, 5vw, 56px); line-height: 1.05; margin: 0; }
-    .section { margin-top: 42px; }
-    .section h2 { font-size: clamp(24px, 3.5vw, 34px); margin: 0 0 10px 6px; }
-    .muted { color: var(--muted); }
-    .badge { display: inline-flex; gap: 8px; align-items: center; padding: 6px 12px; border-radius: 999px; border: 1px solid rgba(255,255,255,.14); background: rgba(255,255,255,.04); font-size: 13px; }
-    .badges { display:flex; flex-wrap:wrap; gap:10px; }
-    .tag { font-size: 12px; padding: 6px 10px; border-radius: 999px; background: rgba(255,255,255,.06); border: 1px solid var(--line); }
 
-    .btn { display: inline-flex; align-items: center; gap: 10px; padding: 12px 16px; border-radius: 999px; border: 1px solid var(--line); background: linear-gradient(135deg, var(--brand), var(--brand-2)); color: #fff; font-weight: 700; box-shadow: var(--shadow-1); cursor: pointer; }
-    .btn.ghost { background: transparent; color: var(--text); }
-    .btn.flat { background: var(--bg-2); color: var(--text); }
-    .btn:focus-visible { outline: none; box-shadow: var(--ring); }
+    @media (max-width: 600px) {
+      .skills-grid,
+      .exp-grid,
+      .granthas-grid,
+      .services-grid,
+      .gallery-grid,
+      .footer-grid,
+      .info-cards-grid,
+      .form-row-2 {
+        grid-template-columns: 1fr;
+      }
 
-    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+      .hero-highlights {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 0.65rem;
+      }
 
-    /* ==================================================================
-       3) NAVBAR
-       ================================================================== */
-    .nav { position: sticky; top: 0; background: rgba(15,22,47,.70); backdrop-filter: saturate(180%) blur(12px); border-bottom: 1px solid var(--line); z-index: 40; }
-    @media (prefers-color-scheme: light){ .nav { background: rgba(255,255,255,.85); } }
-    .nav-inner { display: flex; align-items: center; justify-content: space-between; padding: 14px 24px; }
-    .brand { display: flex; align-items: center; gap: 10px; font-weight: 900; letter-spacing: .3px; }
-    .dot { width: 14px; height: 14px; border-radius: 999px; background: linear-gradient(135deg, var(--brand), var(--brand-2)); box-shadow: 0 0 0 4px rgba(14,165,233,.18); }
-    .nav-links { display: flex; gap: 18px; align-items: center; }
-    .nav-links a { opacity: .9; }
-    .nav-links a:hover, .nav-links a.active { opacity: 1; }
-    .mobile-toggle { display: none; }
-    @media (max-width: 880px){ .nav-links { display: none; } .mobile-toggle { display: inline-flex; } }
-
-    .mobile-menu { display: none; position: fixed; inset: 60px 16px auto 16px; background: var(--bg-2); border: 1px solid var(--line); border-radius: var(--radius-lg); box-shadow: var(--shadow-2); padding: 16px; z-index: 50; }
-    .mobile-menu.open { display: block; }
-    .mobile-menu a { display: block; padding: 12px 10px; border-radius: 10px; border: 1px solid transparent; }
-    .mobile-menu a:hover { background: rgba(255,255,255,.04); border-color: var(--line); }
-
-    /* ==================================================================
-       4) HERO
-       ================================================================== */
-    .hero { display: grid; grid-template-columns: 1.1fr .9fr; gap: 24px; align-items: center; margin-top: 34px; }
-    @media (max-width: 980px){ .hero { grid-template-columns: 1fr; } }
-    .hero .greet { font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); font-size: 12px; }
-    .hero .title span {
-      background: linear-gradient(135deg, var(--brand), var(--brand-2));
-      -webkit-background-clip: text; background-clip: text; color: transparent;
+      .nav-cta {
+        display: none;
+      }
     }
-    .hero .actions { display:flex; gap: 10px; margin-top: 16px; flex-wrap: wrap; }
-    .portrait { border-radius: 14px; overflow: hidden; border: 1px solid var(--line); }
-
-    /* ==================================================================
-       5) STATS STRIP
-       ================================================================== */
-    .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
-    @media (max-width: 880px){ .stats { grid-template-columns: repeat(2, 1fr); } }
-    .stat { text-align: center; border: 1px solid var(--line); border-radius: var(--radius-md); padding: 16px; background: var(--bg-2); }
-    .stat strong { font-size: 28px; }
-
-    /* ==================================================================
-       6) PROJECTS
-       ================================================================== */
-    .projects { grid-template-columns: repeat(3, 1fr); }
-    @media (max-width: 1080px){ .projects { grid-template-columns: repeat(2, 1fr); } }
-    @media (max-width: 760px){ .projects { grid-template-columns: 1fr; } }
-    .project .thumb { aspect-ratio: 16/9; border-radius: 12px; overflow: hidden; border: 1px solid var(--line); }
-    .project .meta { display:flex; flex-wrap:wrap; gap: 8px; margin-top: 10px; }
-    .project .actions { display:flex; gap: 10px; margin-top: 12px; flex-wrap: wrap; }
-
-    /* Project modal */
-    .modal { position: fixed; inset: 0; display: none; place-items: center; background: rgba(2,6,23,.6); z-index: 60; }
-    .modal.open { display: grid; }
-    .modal-dialog { width: min(920px, 96vw); background: var(--bg-2); border: 1px solid var(--line); border-radius: var(--radius-xl); box-shadow: var(--shadow-2); overflow: hidden; }
-    .modal-head { display:flex; justify-content: space-between; align-items: center; padding: 16px 18px; border-bottom: 1px solid var(--line); }
-    .modal-body { padding: 18px; max-height: 70vh; overflow: auto; }
-
-    /* ==================================================================
-       7) SKILLS
-       ================================================================== */
-    .skills-grid { grid-template-columns: repeat(4, 1fr); }
-    @media (max-width: 980px){ .skills-grid { grid-template-columns: repeat(2, 1fr); } }
-    @media (max-width: 640px){ .skills-grid { grid-template-columns: 1fr; } }
-    .skill { display:flex; align-items:center; gap: 12px; padding: 12px; border: 1px solid var(--line); border-radius: var(--radius-md); background: var(--bg-2); }
-    .meter { height: 8px; background: rgba(255,255,255,.08); border-radius: 999px; overflow: hidden; }
-    .meter > i { display: block; height: 100%; background: linear-gradient(90deg, var(--brand), var(--brand-2)); }
-
-    /* ==================================================================
-       8) EXPERIENCE TIMELINE
-       ================================================================== */
-    .timeline { position: relative; padding-left: 24px; }
-    .timeline::before { content: ""; position: absolute; left: 10px; top: 0; bottom: 0; width: 2px; background: linear-gradient(var(--brand), var(--brand-2)); }
-    .t-item { position: relative; margin: 18px 0; padding-left: 12px; }
-    .t-item::before { content: ""; position: absolute; left: -7px; top: 6px; width: 14px; height: 14px; border-radius: 999px; background: radial-gradient(circle at 30% 30%, white, var(--brand)); box-shadow: 0 0 0 4px rgba(14,165,233,.2); }
-
-    /* ==================================================================
-       9) SERVICES / OFFERINGS
-       ================================================================== */
-    .services { grid-template-columns: repeat(3, 1fr); }
-    @media (max-width: 980px){ .services { grid-template-columns: 1fr; } }
-    .service { border: 1px solid var(--line); border-radius: var(--radius-lg); padding: 20px; background: var(--bg-2); }
-
-    /* ==================================================================
-       10) TESTIMONIALS
-       ================================================================== */
-    .testimonials { grid-template-columns: repeat(3, 1fr); }
-    @media (max-width: 980px){ .testimonials { grid-template-columns: 1fr; } }
-    .quote { border: 1px solid var(--line); border-radius: var(--radius-lg); padding: 18px; background: var(--bg-2); }
-
-    /* ==================================================================
-       11) GALLERY
-       ================================================================== */
-    .gallery { display:grid; grid-template-columns: repeat(6, 1fr); gap: 12px; }
-    @media (max-width: 980px){ .gallery { grid-template-columns: repeat(3, 1fr); } }
-    @media (max-width: 640px){ .gallery { grid-template-columns: repeat(2, 1fr); } }
-    .gallery img { aspect-ratio: 1/1; object-fit: cover; border-radius: 12px; border: 1px solid var(--line); }
-
-    /* ==================================================================
-       12) BLOG TEASERS
-       ================================================================== */
-    .blog { grid-template-columns: repeat(3, 1fr); }
-    @media (max-width: 1080px){ .blog { grid-template-columns: 1fr 1fr; } }
-    @media (max-width: 760px){ .blog { grid-template-columns: 1fr; } }
-
-    /* ==================================================================
-       13) PRICING
-       ================================================================== */
-    .pricing { grid-template-columns: repeat(3, 1fr); align-items: stretch; }
-    @media (max-width: 980px){ .pricing { grid-template-columns: 1fr; } }
-    .plan { border: 1px solid var(--line); border-radius: var(--radius-lg); padding: 20px; background: var(--bg-2); display:flex; flex-direction: column; }
-    .plan .price { font-size: 38px; font-weight: 800; margin: 8px 0; }
-    .plan ul { list-style: none; padding: 0; margin: 0; display:grid; gap: 8px; }
-
-    /* ==================================================================
-       14) FAQ
-       ================================================================== */
-    .faq .q { border: 1px solid var(--line); border-radius: var(--radius-md); padding: 14px; background: var(--bg-2); cursor: pointer; }
-    .faq .a { display: none; padding: 10px 14px 16px; color: var(--muted); }
-    .faq .open .a { display: block; }
-
-    /* ==================================================================
-       15) CONTACT
-       ================================================================== */
-    .contact-grid { grid-template-columns: 1.1fr .9fr; }
-    @media (max-width: 980px){ .contact-grid { grid-template-columns: 1fr; } }
-    .pill { display:flex; gap: 8px; padding: 10px; border: 1px solid var(--line); border-radius: 999px; background: rgba(255,255,255,.04); }
-    .pill input, .pill textarea { background: transparent; border: none; color: var(--text); outline: none; min-width: 0; width: 100%; }
-    .pill textarea { min-height: 100px; resize: vertical; }
-
-    /* ==================================================================
-       16) FOOTER
-       ================================================================== */
-    .footer { margin: 42px 0 24px; display:flex; justify-content: space-between; gap: 14px; flex-wrap: wrap; color: var(--muted); }
-
-    /* ==================================================================
-       17) UTILITIES / ANIMATIONS
-       ================================================================== */
-    .shadow:hover { box-shadow: var(--shadow-2); transform: translateY(-2px); transition: .25s ease; }
-    .fade-in { opacity: 0; transform: translateY(12px); }
-    .fade-in.show { opacity: 1; transform: translateY(0); transition: .6s; }
-    .kbd { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas; background: rgba(255,255,255,.06); border: 1px solid var(--line); border-bottom-width: 3px; border-radius: 6px; padding: 2px 6px; }
   </style>
 </head>
 <body>
-  <!-- ================================================================
-       NAVBAR
-       ================================================================ -->
-  <header class="nav" role="banner">
-    <div class="nav-inner container">
-      <a class="brand" href="#home" aria-label="Home">
-        <span class="dot" aria-hidden="true"></span>
-        <span>Gagan.dev</span>
+
+  <!-- ========================================================================
+       STICKY NAVIGATION BAR
+       ======================================================================== -->
+  <header class="navbar" id="top">
+    <div class="container nav-container">
+      <a href="#home" class="nav-logo" aria-label="Gagan Acharya Home">
+        <span class="logo-om" aria-hidden="true">ॐ</span>
+        <span class="logo-text">
+          <span class="logo-name">GAGAN ACHARYA</span>
+          <span class="logo-sub" data-i18n="nav_sub">Vedic Karmakanda</span>
+        </span>
       </a>
-      <nav class="nav-links" aria-label="Main">
-        <a href="#projects">Projects</a>
-        <a href="#skills">Skills</a>
-        <a href="#experience">Experience</a>
-        <a href="#services">Services</a>
-        <a href="#testimonials">Testimonials</a>
-        <a href="#gallery">Gallery</a>
-        <a href="#blog">Blog</a>
-        <a href="#pricing">Pricing</a>
-        <a href="#faq">FAQ</a>
-        <a href="#contact">Contact</a>
-        <button id="themeBtn" class="btn flat" aria-label="Toggle theme">Theme</button>
+
+      <nav aria-label="Primary Navigation">
+        <ul class="nav-links" id="navLinks">
+          <li><a href="#home" class="active" data-i18n="nav_home">Home</a></li>
+          <li><a href="#about" data-i18n="nav_about">About</a></li>
+          <li><a href="#education" data-i18n="nav_education">Education</a></li>
+          <li><a href="#expertise" data-i18n="nav_expertise">Expertise</a></li>
+          <li><a href="#services" data-i18n="nav_services">Rituals &amp; Services</a></li>
+          <li><a href="#experience" data-i18n="nav_experience">Experience</a></li>
+          <li><a href="#gallery" data-i18n="nav_gallery">Gallery</a></li>
+          <li><a href="#contact" data-i18n="nav_contact">Contact</a></li>
+        </ul>
       </nav>
-      <button class="btn ghost mobile-toggle" id="menuBtn" aria-expanded="false" aria-controls="mobileNav">Menu</button>
-    </div>
-    <div id="mobileNav" class="mobile-menu" role="dialog" aria-modal="true" aria-labelledby="mobileNavTitle">
-      <div class="container">
-        <h2 id="mobileNavTitle" class="sr-only">Mobile Navigation</h2>
-        <a href="#projects">Projects</a>
-        <a href="#skills">Skills</a>
-        <a href="#experience">Experience</a>
-        <a href="#services">Services</a>
-        <a href="#testimonials">Testimonials</a>
-        <a href="#gallery">Gallery</a>
-        <a href="#blog">Blog</a>
-        <a href="#pricing">Pricing</a>
-        <a href="#faq">FAQ</a>
-        <a href="#contact">Contact</a>
+
+      <div class="nav-actions">
+        <button type="button" class="icon-toggle" id="langToggle" aria-label="Toggle Language">
+          <span>नेपाली</span>
+        </button>
+        <button type="button" class="icon-toggle" id="themeToggle" aria-label="Toggle Light or Dark Theme">
+          <span id="themeIcon">🌙</span>
+        </button>
+        <a href="#contact" class="btn btn-gold nav-cta" data-i18n="nav_cta">Contact Me</a>
+        <button type="button" class="hamburger" id="hamburgerBtn" aria-label="Open Navigation Menu" aria-expanded="false">
+          ☰
+        </button>
       </div>
     </div>
   </header>
 
-  <!-- ================================================================
-       HERO
-       ================================================================ -->
-  <main id="home" class="container" tabindex="-1">
-    <section class="hero" aria-label="Introduction">
-      <div class="card elevate fade-in" id="intro">
-        <div class="greet">Hello! I am</div>
-        <h1 class="headline title">Gagan <span>Acharya</span></h1>
-        <p class="muted">Web developer crafting fast, clean web applications. I enjoy building polished interfaces, clean APIs, and delightful UX. Based in Nepal.</p>
-        <div class="badges" aria-label="Highlights" role="list">
-          <span class="badge" role="listitem">Frontend • HTML/CSS/JS</span>
-          <span class="badge" role="listitem">React • Next.js</span>
-          <span class="badge" role="listitem">Node • REST</span>
-          <span class="badge" role="listitem">UI/UX • Accessibility</span>
-        </div>
-        <div class="actions">
-          <a class="btn" href="#projects" aria-label="View my projects">View Projects</a>
-          <a class="btn ghost" href="mailto:acharyagagan500@gmail.com" aria-label="Send me an email">Email Me</a>
-          <a class="btn ghost" href="https://facebook.com/gaganacharya84" target="_blank" rel="noopener" aria-label="Open my Facebook">Facebook</a>
-          <a class="btn ghost" href="https://bimochanacharya.com.np" target="_blank" rel="noopener" aria-label="Open my domain">Another Devloer Profile</a>
-        </div>
-        <div class="stats section">
-          <div class="stat"><strong id="statYears">2+</strong><div class="muted">Years Coding</div></div>
-          <div class="stat"><strong>15+</strong><div class="muted">Projects</div></div>
-          <div class="stat"><strong>5</strong><div class="muted">Happy Clients</div></div>
-          <div class="stat"><strong>100%</strong><div class="muted">Commitment</div></div>
-        </div>
-      </div>
-      <div class="card fade-in portrait">
-        <img src="/photo.jpeg" alt="Abstract developer workspace with code on screen" />
-      </div>
-    </section>
+  <main>
+    <!-- ======================================================================
+         HERO SECTION
+         ====================================================================== -->
+    <section class="hero" id="home">
+      <!-- Subtle Rotating Sacred Mandala SVG -->
+      <svg class="hero-mandala-bg" viewBox="0 0 400 400" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <circle cx="200" cy="200" r="190" stroke="#D4A017" stroke-width="1.5" stroke-dasharray="6 6"/>
+        <circle cx="200" cy="200" r="160" stroke="#D4A017" stroke-width="2"/>
+        <circle cx="200" cy="200" r="125" stroke="#E87516" stroke-width="1.5"/>
+        <circle cx="200" cy="200" r="85" stroke="#D4A017" stroke-width="2"/>
+        <polygon points="200,25 351,287 49,287" stroke="#D4A017" stroke-width="1.5" fill="none"/>
+        <polygon points="200,375 351,113 49,113" stroke="#E87516" stroke-width="1.5" fill="none"/>
+        <circle cx="200" cy="200" r="36" stroke="#D4A017" stroke-width="2"/>
+      </svg>
 
-    <!-- ============================================================= -->
-    <section id="projects" class="section" aria-label="Featured Projects">
-      <h2>Featured Projects</h2>
-      <div class="grid projects">
-        <!-- Project Card 1 -->
-        <article class="card project shadow fade-in" data-title="DevTracker" data-stack="TypeScript,Vite,IndexedDB" data-desc="Task and time-tracking for developers with pomodoro support and offline-first sync." data-img="https://images.unsplash.com/photo-1498050108023-c5249f4df085?q=80&w=1200&auto=format&fit=crop">
-          <div class="thumb"><img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?q=80&w=1200&auto=format&fit=crop" alt="DevTracker app screenshot" loading="lazy"></div>
-          <h3>DevTracker</h3>
-          <p>Task and time-tracking for developers with pomodoro support and offline-first sync.</p>
-          <div class="meta"><span class="tag">TypeScript</span><span class="tag">Vite</span><span class="tag">IndexedDB</span></div>
-          <div class="actions">
-            <a class="btn" href="#" data-open-modal>Preview</a>
-            <a class="btn ghost" href="#">Code</a>
+      <!-- Subtle Golden Particles Layer -->
+      <div class="particles-layer" id="particlesLayer" aria-hidden="true"></div>
+
+      <div class="container hero-grid">
+        <div class="hero-text">
+          <div class="hero-greeting">
+            <span>नमस्ते 🙏</span>
+            <span>॥ ॐ स्वस्ति ॥</span>
           </div>
-        </article>
 
-        <!-- Project Card 2 -->
-        <article class="card project shadow fade-in" data-title="PicPerfect" data-stack="React,ARIA,Cloudinary" data-desc="Responsive, accessible image gallery with smart lazy-loading and blur-up thumbnails." data-img="https://images.unsplash.com/photo-1516979187457-637abb4f9353?q=80&w=1200&auto=format&fit=crop">
-          <div class="thumb"><img src="https://images.unsplash.com/photo-1516979187457-637abb4f9353?q=80&w=1200&auto=format&fit=crop" alt="PicPerfect gallery screenshot" loading="lazy"></div>
-          <h3>PicPerfect</h3>
-          <p>Responsive, accessible image gallery with smart lazy-loading and blur-up thumbnails.</p>
-          <div class="meta"><span class="tag">React</span><span class="tag">ARIA</span><span class="tag">Cloudinary</span></div>
-          <div class="actions">
-            <a class="btn" href="#" data-open-modal>Preview</a>
-            <a class="btn ghost" href="#">Code</a>
+          <h1 class="hero-title">GAGAN ACHARYA</h1>
+
+          <div class="hero-subtitle" data-i18n="hero_subtitle">
+            Vedic Ritual Specialist | Brahmin | Karmakanda Practitioner
           </div>
-        </article>
 
-        <!-- Project Card 3 -->
-        <article class="card project shadow fade-in" data-title="Nepal Weather CLI" data-stack="Node,CLI,API" data-desc="Terminal weather tool with 7‑day forecasts for major Nepali cities." data-img="https://images.unsplash.com/photo-1519681393784-d120267933ba?q=80&w=1200&auto=format&fit=crop">
-          <div class="thumb"><img src="https://images.unsplash.com/photo-1519681393784-d120267933ba?q=80&w=1200&auto=format&fit=crop" alt="CLI tool screenshot" loading="lazy"></div>
-          <h3>Nepal Weather CLI</h3>
-          <p>Terminal weather tool with 7‑day forecasts for major Nepali cities.</p>
-          <div class="meta"><span class="tag">Node</span><span class="tag">CLI</span><span class="tag">API</span></div>
-          <div class="actions">
-            <a class="btn" href="#" data-open-modal>Preview</a>
-            <a class="btn ghost" href="#">Code</a>
+          <p class="hero-intro" data-i18n="hero_intro">
+            I am a dedicated Hindu Brahmin with a strong foundation in traditional Nepali Vedic Karmakanda, Sanskrit scriptures, Hindu rituals, and religious ceremonies. My journey combines traditional Vedic knowledge with modern education and a commitment to preserving authentic Hindu traditions.
+          </p>
+
+          <div class="hero-buttons">
+            <a href="#expertise" class="btn btn-gold" data-i18n="hero_btn_expertise">Explore My Expertise</a>
+            <a href="#contact" class="btn btn-outline" data-i18n="hero_btn_contact">Contact Me</a>
+            <button type="button" class="btn btn-outline" id="printProfileBtn" data-i18n="hero_btn_profile">Download My Profile</button>
           </div>
-        </article>
 
-        <!-- Project Card 4 -->
-        <article class="card project shadow fade-in" data-title="Budget Buddy" data-stack="Svelte,IndexedDB,PWA" data-desc="Personal finance tracker with envelope budgeting and CSV import/export." data-img="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?q=80&w=1200&auto=format&fit=crop">
-          <div class="thumb"><img src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?q=80&w=1200&auto=format&fit=crop" alt="Budget Buddy app screenshot" loading="lazy"></div>
-          <h3>Budget Buddy</h3>
-          <p>Personal finance tracker with envelope budgeting and CSV import/export.</p>
-          <div class="meta"><span class="tag">Svelte</span><span class="tag">IndexedDB</span><span class="tag">PWA</span></div>
-          <div class="actions">
-            <a class="btn" href="#" data-open-modal>Preview</a>
-            <a class="btn ghost" href="#">Code</a>
-          </div>
-        </article>
-
-        <!-- Project Card 5 -->
-        <article class="card project shadow fade-in" data-title="Ktm Eats" data-stack="Next.js,Maps,PostGIS" data-desc="Restaurant finder for Kathmandu with map clustering and cuisine filters." data-img="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?q=80&w=1200&auto=format&fit=crop">
-          <div class="thumb"><img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?q=80&w=1200&auto=format&fit=crop" alt="Ktm Eats app screenshot" loading="lazy"></div>
-          <h3>Ktm Eats</h3>
-          <p>Restaurant finder for Kathmandu with map clustering and cuisine filters.</p>
-          <div class="meta"><span class="tag">Next.js</span><span class="tag">Maps</span><span class="tag">PostGIS</span></div>
-          <div class="actions">
-            <a class="btn" href="#" data-open-modal>Preview</a>
-            <a class="btn ghost" href="#">Code</a>
-          </div>
-        </article>
-
-        <!-- Project Card 6 -->
-        <article class="card project shadow fade-in" data-title="QFix" data-stack="Python,FastAPI,Vector DB" data-desc="Fast Q&A search for documentation with semantic embeddings." data-img="https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=1200&auto=format&fit=crop">
-          <div class="thumb"><img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=1200&auto=format&fit=crop" alt="QFix results screenshot" loading="lazy"></div>
-          <h3>QFix</h3>
-          <p>Fast Q&A search for documentation with semantic embeddings.</p>
-          <div class="meta"><span class="tag">Python</span><span class="tag">FastAPI</span><span class="tag">Vector DB</span></div>
-          <div class="actions">
-            <a class="btn" href="#" data-open-modal>Preview</a>
-            <a class="btn ghost" href="#">Code</a>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <!-- ============================================================= -->
-    <section id="skills" class="section" aria-label="Skills and Tools">
-      <h2>Skills & Tools</h2>
-      <div class="grid skills-grid">
-        <div class="skill"><strong>HTML</strong><div class="meter" aria-label="HTML skill"><i style="width:95%"></i></div></div>
-        <div class="skill"><strong>CSS / Tailwind</strong><div class="meter"><i style="width:90%"></i></div></div>
-        <div class="skill"><strong>JavaScript / TypeScript</strong><div class="meter"><i style="width:88%"></i></div></div>
-        <div class="skill"><strong>React / Next.js</strong><div class="meter"><i style="width:85%"></i></div></div>
-        <div class="skill"><strong>Node / Express</strong><div class="meter"><i style="width:80%"></i></div></div>
-        <div class="skill"><strong>Git / GitHub</strong><div class="meter"><i style="width:90%"></i></div></div>
-        <div class="skill"><strong>PostgreSQL</strong><div class="meter"><i style="width:70%"></i></div></div>
-        <div class="skill"><strong>Figma</strong><div class="meter"><i style="width:75%"></i></div></div>
-        <div class="skill"><strong>Testing / Jest</strong><div class="meter"><i style="width:68%"></i></div></div>
-        <div class="skill"><strong>Accessibility</strong><div class="meter"><i style="width:80%"></i></div></div>
-      </div>
-    </section>
-
-    <!-- ============================================================= -->
-    <section id="experience" class="section" aria-label="Experience">
-      <h2>Experience</h2>
-      <div class="grid two">
-        <div class="card">
-          <div class="timeline" aria-label="Timeline of roles">
-            <div class="t-item">
-              <strong>Freelance Web Developer</strong> -- 2023–Present
-              <div class="muted">Landing pages, dashboards, PWAs for small businesses.</div>
+          <!-- Verified Numerical Highlights Only -->
+          <div class="hero-highlights">
+            <div class="highlight-stat">
+              <strong class="counter" data-target="16">16</strong>
+              <span data-i18n="stat_samskara">Shodasha Samskara</span>
             </div>
-            <div class="t-item">
-              <strong>Frontend Intern</strong> -- 2022
-              <div class="muted">Built components, wrote tests, and squashed bugs.</div>
+            <div class="highlight-stat">
+              <strong class="counter" data-target="14">14</strong>
+              <span data-i18n="stat_agni">Agni Sthapana Steps</span>
+            </div>
+            <div class="highlight-stat">
+              <strong class="counter" data-target="2">2 Yrs</strong>
+              <span data-i18n="stat_vrindavan">Vrindavan Grantha Study</span>
             </div>
           </div>
         </div>
-        <div class="card">
-          <h3>Highlights</h3>
-          <ul>
-            <li>🏆 Open‑source contributor</li>
-            <li>⚡ Performance focused: Core Web Vitals first</li>
-            <li>🧪 Loves testing and automation</li>
-          </ul>
-        </div>
-      </div>
-    </section>
 
-    <!-- ============================================================= -->
-    <section id="services" class="section" aria-label="Services">
-      <h2>Services</h2>
-      <div class="grid services">
-        <div class="service card shadow">
-          <h3>Website Development</h3>
-          <p class="muted">Fast, responsive business and personal websites with SEO and analytics.</p>
-          <ul>
-            <li>Static / Jamstack / SPA</li>
-            <li>CMS integration</li>
-            <li>Deployment & hosting</li>
-          </ul>
-        </div>
-        <div class="service card shadow">
-          <h3>Web App Frontends</h3>
-          <p class="muted">Modern dashboards and apps with React/Next.js and TypeScript.</p>
-          <ul>
-            <li>Design systems</li>
-            <li>State management</li>
-            <li>API integration</li>
-          </ul>
-        </div>
-        <div class="service card shadow">
-          <h3>Performance & Accessibility</h3>
-          <p class="muted">Audits and fixes to improve Core Web Vitals and usability for all.</p>
-          <ul>
-            <li>Lighthouse & CWV</li>
-            <li>ARIA best practices</li>
-            <li>Keyboard navigation</li>
-          </ul>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============================================================= -->
-    <section id="testimonials" class="section" aria-label="Testimonials">
-      <h2>Testimonials</h2>
-      <div class="grid testimonials">
-        <blockquote class="quote">
-          <p>"Gagan delivered our site on time and it loads incredibly fast."</p>
-          <footer class="muted">-- Client A</footer>
-        </blockquote>
-        <blockquote class="quote">
-          <p>"Clear communication and clean code. Highly recommended."</p>
-          <footer class="muted">-- Client B</footer>
-        </blockquote>
-        <blockquote class="quote">
-          <p>"Great eye for design and UX details. Users love it."</p>
-          <footer class="muted">-- Client C</footer>
-        </blockquote>
-      </div>
-    </section>
-
-    <!-- ============================================================= -->
-    <section id="gallery" class="section" aria-label="Gallery">
-      <h2>Gallery</h2>
-      <div class="gallery card">
-        <!-- A handful of square images -->
-        <img src="https://images.unsplash.com/photo-1515879218367-8466d910aaa4?q=80&w=600&auto=format&fit=crop" alt="Coding setup" loading="lazy" />
-        <img src="https://images.unsplash.com/photo-1461749280684-dccba630e2f6?q=80&w=600&auto=format&fit=crop" alt="Git commit" loading="lazy" />
-        <img src="https://images.unsplash.com/photo-1522199755839-a2bacb67c546?q=80&w=600&auto=format&fit=crop" alt="Notebook planning" loading="lazy" />
-        <img src="https://images.unsplash.com/photo-1517433456452-f9633a875f6f?q=80&w=600&auto=format&fit=crop" alt="Laptop on desk" loading="lazy" />
-        <img src="https://images.unsplash.com/photo-1484417894907-623942c8ee29?q=80&w=600&auto=format&fit=crop" alt="Design moodboard" loading="lazy" />
-        <img src="https://images.unsplash.com/photo-1518779578993-ec3579fee39f?q=80&w=600&auto=format&fit=crop" alt="Code on screen" loading="lazy" />
-        <img src="https://images.unsplash.com/photo-1496307042754-b4aa456c4a2d?q=80&w=600&auto=format&fit=crop" alt="Server rack" loading="lazy" />
-        <img src="https://images.unsplash.com/photo-1504384308090-c894fdcc538d?q=80&w=600&auto=format&fit=crop" alt="Mountains of Nepal" loading="lazy" />
-        <img src="https://images.unsplash.com/photo-1493711662062-fa541adb3fc8?q=80&w=600&auto=format&fit=crop" alt="Coffee and code" loading="lazy" />
-        <img src="https://images.unsplash.com/photo-1483058712412-4245e9b90334?q=80&w=600&auto=format&fit=crop" alt="Wireframes" loading="lazy" />
-        <img src="https://images.unsplash.com/photo-1515879218367-8466d910aaa4?q=80&w=600&auto=format&fit=crop" alt="Coding setup 2" loading="lazy" />
-        <img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?q=80&w=600&auto=format&fit=crop" alt="Team collaboration" loading="lazy" />
-      </div>
-    </section>
-
-    <!-- ============================================================= -->
-    <section id="blog" class="section" aria-label="Blog">
-      <h2>Latest Posts</h2>
-      <div class="grid blog">
-        <article class="card shadow">
-          <h3>How I approach performance</h3>
-          <p class="muted">Notes on Core Web Vitals, code‑splitting, and image optimization.</p>
-          <a class="btn ghost" href="#">Read</a>
-        </article>
-        <article class="card shadow">
-          <h3>Designing accessible components</h3>
-          <p class="muted">Accessible menus, dialogs, and forms without heavy dependencies.</p>
-          <a class="btn ghost" href="#">Read</a>
-        </article>
-        <article class="card shadow">
-          <h3>From idea to shipped PWA</h3>
-          <p class="muted">My checklist for building and deploying fast, offline‑ready apps.</p>
-          <a class="btn ghost" href="#">Read</a>
-        </article>
-      </div>
-    </section>
-
-    <!-- ============================================================= -->
-    <section id="pricing" class="section" aria-label="Pricing">
-      <h2>Pricing</h2>
-      <div class="grid pricing">
-        <div class="plan card shadow">
-          <h3>Starter</h3>
-          <div class="price">$199</div>
-          <ul>
-            <li>1‑page website</li>
-            <li>Mobile‑friendly</li>
-            <li>Deploy to Netlify</li>
-          </ul>
-          <a class="btn" href="#contact">Get Started</a>
-        </div>
-        <div class="plan card shadow elevate">
-          <h3>Pro</h3>
-          <div class="price">$499</div>
-          <ul>
-            <li>Up to 5 pages</li>
-            <li>Basic CMS</li>
-            <li>Performance audit</li>
-          </ul>
-          <a class="btn" href="#contact">Choose Pro</a>
-        </div>
-        <div class="plan card shadow">
-          <h3>Custom</h3>
-          <div class="price">$999+</div>
-          <ul>
-            <li>Custom features</li>
-            <li>API & Integrations</li>
-            <li>Dedicated support</li>
-          </ul>
-          <a class="btn" href="#contact">Contact Me</a>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============================================================= -->
-    <section id="faq" class="section" aria-label="FAQ">
-      <h2>FAQ</h2>
-      <div class="faq grid">
-        <div class="card">
-          <div class="q" tabindex="0"><strong>How fast can you deliver?</strong></div>
-          <div class="a">Most small sites in 3–7 days depending on requirements.</div>
-        </div>
-        <div class="card">
-          <div class="q" tabindex="0"><strong>Do you provide maintenance?</strong></div>
-          <div class="a">Yes. I offer monthly maintenance plans and on‑demand updates.</div>
-        </div>
-        <div class="card">
-          <div class="q" tabindex="0"><strong>What tech stack do you prefer?</strong></div>
-          <div class="a">React/Next.js for SPAs, vanilla HTML/CSS/JS for static pages, Node/Express for APIs.</div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============================================================= -->
-    <section id="contact" class="section" aria-label="Contact">
-      <h2>Contact</h2>
-      <div class="grid contact-grid">
-        <form class="card elevate" action="mailto:acharyagagan500@gmail.com" method="post" enctype="text/plain">
-          <label class="sr-only" for="name">Name</label>
-          <div class="pill"><input id="name" name="name" placeholder="Your name" required></div>
-
-          <label class="sr-only" for="email">Email</label>
-          <div class="pill"><input id="email" name="email" type="email" placeholder="your@email.com" required></div>
-
-          <label class="sr-only" for="message">Message</label>
-          <div class="pill"><textarea id="message" name="message" placeholder="Tell me about your project…" required></textarea></div>
-
-          <button class="btn" type="submit">Send</button>
-          <p class="muted" style="margin-top:8px">Prefer a form service? Replace <code>action</code> with your backend/Formspree endpoint.</p>
-        </form>
-
-        <div class="card">
-          <h3>Let's build something great</h3>
-          <p class="muted">I'm open to freelance work, internships, and collaborations.</p>
-          <div class="badges" style="margin-top:8px">
-            <a class="badge" href="https://facebook.com/gaganacharya84" target="_blank" rel="noopener">Facebook</a>
-            <a class="badge" href="tel:+9779869113809">Call: 9869113809</a>
-            <a class="badge" href="mailto:acharyagagan500@gmail.com">acharyagagan500@gmail.com</a>
-            <a class="badge" href="https://gaganacharya84.com.np" target="_blank" rel="noopener">gaganacharya84.com.np</a>
-          </div>
-          <div class="section">
-            <div class="badge">Based in Nepal 🇳🇵</div>
-            <div class="badge">Available for remote</div>
-          </div>
-        </div>
-      </div>
-    </section>
-            <section id="social-links" class="section">
-            <h2>Connect With Me</h2>
-            <div class="social-icons">
-                <a href="linkedln.com" target="_blank" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
-                <a href="github.com/GAGANACHARYA" target="_blank" aria-label="GitHub"><i class="fab fa-github"></i></a>
-                <a href="instagram.com/gaganacharya84" target="_blank" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+        <!-- Identity Portrait Frame with Easy Photo Replacement -->
+        <div class="portrait-wrapper">
+          <div class="golden-frame">
+            <div class="portrait-inner">
+              <!-- Replace src below with your actual photo file path (e.g., src="gagan-profile.jpg") or upload via button -->
+              <img id="heroPortraitImg" class="portrait-img" alt="Gagan Acharya – Vedic Brahmin Portrait" />
+              <div id="heroPortraitPlaceholder" class="portrait-placeholder">
+                <div class="placeholder-crest" aria-hidden="true">ॐ</div>
+                <div class="placeholder-title" data-i18n="photo_title">Gagan Acharya Portrait</div>
+                <p class="placeholder-desc" data-i18n="photo_desc">
+                  Add your official identity photo here using the button below or by setting the image path in index.html.
+                </p>
+              </div>
             </div>
-        </section>
-    
+          </div>
 
-    <!-- ============================================================= -->
-    <footer class="footer container" role="contentinfo">
-      <span>© <span id="year"></span> Gagan Acharya. All rights reserved.</span>
-      <div class="badges" aria-label="Social links">
-        <a class="badge" href="https://facebook.com/gaganacharya84" aria-label="Facebook" title="Facebook">Facebook</a>
-        <a class="badge" href="mailto:acharyagagan500@gmail.com" aria-label="Email" title="Email">Email</a>
-        <a class="badge" href="tel:+9779869113809" aria-label="Phone" title="Phone">Call</a>
+          <div class="photo-controls">
+            <label for="profilePhotoInput" class="photo-upload-btn">
+              <span>📷</span>
+              <span data-i18n="photo_upload">Add / Replace Profile Photo</span>
+            </label>
+            <input type="file" id="profilePhotoInput" accept="image/*" hidden />
+            <button type="button" id="resetPhotoBtn" class="photo-upload-btn" style="display:none;">
+              <span>↺</span>
+              <span data-i18n="photo_reset">Reset</span>
+            </button>
+          </div>
+        </div>
       </div>
-    </footer>
+    </section>
+
+    <!-- ======================================================================
+         ABOUT ME SECTION
+         ====================================================================== -->
+    <section id="about" class="reveal">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-badge">❖ <span data-i18n="badge_identity">Personal Identity</span></span>
+          <h2 class="section-title" data-i18n="about_heading">About Me</h2>
+          <div class="section-divider">
+            <span class="line"></span>
+            <span class="symbol">卐</span>
+            <span class="line"></span>
+          </div>
+          <p class="section-subtitle" data-i18n="about_sub">
+            Preserving sacred Nepali Vedic traditions with scholarship, discipline, and contemporary academic grounding.
+          </p>
+        </div>
+
+        <div class="about-grid">
+          <div class="about-photo-card">
+            <div class="about-photo-box">
+              <img id="aboutPortraitImg" alt="Gagan Acharya – Traditional Attire" />
+              <div id="aboutPortraitPlaceholder">
+                <div style="font-size: 2.75rem; color: var(--gold-primary); margin-bottom: 0.65rem;" class="devanagari">ॐ</div>
+                <h4 style="font-family: 'Cinzel', serif; margin-bottom: 0.4rem;" data-i18n="about_photo_label">Identity &amp; Ritual Portrait</h4>
+                <p style="font-size: 0.84rem; color: var(--text-muted);" data-i18n="about_photo_hint">
+                  Syncs automatically when you upload your profile photo above, or replace directly in code.
+                </p>
+              </div>
+            </div>
+            <div class="about-caption">
+              <span><strong>Gagan Acharya</strong></span>
+              <span>Bansbari-3, Kathmandu</span>
+            </div>
+          </div>
+
+          <div class="about-content">
+            <h3 data-i18n="about_title">Traditional Vedic Karmakanda &amp; Modern Academic Synergy</h3>
+            <p data-i18n="about_p1">
+              I come from a Brahmin background and have dedicated myself to learning and performing traditional Hindu rituals and Vedic Karmakanda in Kathmandu, Nepal.
+            </p>
+            <p data-i18n="about_p2">
+              My interests and professional work include Agni Sthapana Vidhi, Havan, Shraddha, Satyanarayan Puja, Rudri, Janmotsav, Shodasha Samskara, Kundali preparation, and various Hindu religious ceremonies followed by Nepali communities.
+            </p>
+            <p data-i18n="about_p3">
+              Alongside traditional Sanskrit and religious education in Nepal and Vrindavan, I have pursued modern academic studies in computer science and management—bringing clarity, structured preparation, and punctuality to every sacred ceremony.
+            </p>
+
+            <div class="info-cards-grid">
+              <div class="info-card">
+                <div class="info-card-label" data-i18n="info_name_lbl">Full Name</div>
+                <div class="info-card-value">Gagan Acharya</div>
+              </div>
+              <div class="info-card">
+                <div class="info-card-label" data-i18n="info_loc_lbl">Location</div>
+                <div class="info-card-value">Bansbari-3, Kathmandu, Nepal</div>
+              </div>
+              <div class="info-card">
+                <div class="info-card-label" data-i18n="info_spec_lbl">Core Discipline</div>
+                <div class="info-card-value" data-i18n="info_spec_val">Nepali Vedic Karmakanda &amp; Jyotisha</div>
+              </div>
+              <div class="info-card">
+                <div class="info-card-label" data-i18n="info_lang_lbl">Ritual &amp; Communication Languages</div>
+                <div class="info-card-value" data-i18n="info_lang_val">Sanskrit, Nepali, English</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         EDUCATION AND LEARNING JOURNEY
+         ====================================================================== -->
+    <section id="education" class="education-section reveal">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-badge">❖ <span data-i18n="badge_edu">Academic &amp; Gurukul Path</span></span>
+          <h2 class="section-title" data-i18n="edu_heading">Education &amp; Learning Journey</h2>
+          <div class="section-divider">
+            <span class="line"></span>
+            <span class="symbol">ॐ</span>
+            <span class="line"></span>
+          </div>
+          <p class="section-subtitle" data-i18n="edu_sub">
+            A balanced foundation uniting Sanskrit scripture, Jyotisha, Computer Science, and Management.
+          </p>
+        </div>
+
+        <div class="timeline">
+          <!-- Item 1: 2075 BS SEE -->
+          <div class="timeline-item">
+            <div class="timeline-marker" aria-hidden="true">१</div>
+            <div class="timeline-card">
+              <div class="timeline-meta">
+                <span class="timeline-date">2075 BS</span>
+                <span class="timeline-status" data-i18n="edu_completed">Completed</span>
+              </div>
+              <h3>SEE / Grade 10</h3>
+              <div class="timeline-institution">Sanskrit Secondary School, Ranipokhari, Kathmandu</div>
+              <p data-i18n="edu_1_desc">
+                Completed secondary-level education with foundational studies in Sanskrit language, grammar, and traditional academic subjects.
+              </p>
+            </div>
+          </div>
+
+          <!-- Item 2: Traditional Religious Studies – Vrindavan -->
+          <div class="timeline-item">
+            <div class="timeline-marker" aria-hidden="true">२</div>
+            <div class="timeline-card">
+              <div class="timeline-meta">
+                <span class="timeline-date" data-i18n="edu_2_dur">Duration: 2 Years</span>
+                <span class="timeline-status" data-i18n="edu_traditional">Traditional Gurukul Study</span>
+              </div>
+              <h3>Traditional Religious Studies – Vrindavan, India</h3>
+              <div class="timeline-institution">Vrindavan, India</div>
+              <p data-i18n="edu_2_desc">
+                Studied Shreemad Bhagavata Mahapurana and various other Hindu Granthas, alongside Kundali preparation and Faladesh (astrological interpretation).
+              </p>
+            </div>
+          </div>
+
+          <!-- Item 3: 2078–2080 BS Computer Science -->
+          <div class="timeline-item">
+            <div class="timeline-marker" aria-hidden="true">३</div>
+            <div class="timeline-card">
+              <div class="timeline-meta">
+                <span class="timeline-date">2078–2080 BS</span>
+                <span class="timeline-status" data-i18n="edu_college">College-Level Studies</span>
+              </div>
+              <h3>Computer Science</h3>
+              <div class="timeline-institution" data-i18n="edu_3_inst">Higher Secondary / College-Level Studies</div>
+              <p data-i18n="edu_3_desc">
+                Pursued college-level studies in computer science, building analytical thinking and modern digital literacy.
+              </p>
+            </div>
+          </div>
+
+          <!-- Item 4: Bachelor's Degree – Shanker Dev Campus -->
+          <div class="timeline-item">
+            <div class="timeline-marker" aria-hidden="true">४</div>
+            <div class="timeline-card">
+              <div class="timeline-meta">
+                <span class="timeline-date" data-i18n="edu_4_dur">Duration: 4 Years</span>
+                <!-- Update status badge below once confirmed -->
+                <span class="timeline-status" data-i18n="edu_4_status">Faculty of Management (4-Year Program)</span>
+              </div>
+              <h3>Bachelor's Degree – Management</h3>
+              <div class="timeline-institution">Shanker Dev Campus, Kathmandu</div>
+              <p data-i18n="edu_4_desc">
+                4-year Bachelor's degree program under the Faculty of Management at Shanker Dev Campus.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         PROFESSIONAL EXPERTISE AND SKILLS
+         ====================================================================== -->
+    <section id="expertise" class="reveal">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-badge">❖ <span data-i18n="badge_skills">Core Competencies</span></span>
+          <h2 class="section-title" data-i18n="skills_heading">Professional Expertise &amp; Ritual Skills</h2>
+          <div class="section-divider">
+            <span class="line"></span>
+            <span class="symbol">卐</span>
+            <span class="line"></span>
+          </div>
+          <p class="section-subtitle" data-i18n="skills_sub">
+            Structured mastery across Vedic Karmakanda procedures, Shodasha Samskara, community ceremonies, and Jyotisha.
+          </p>
+        </div>
+
+        <div class="skills-grid">
+          <!-- Category A: Vedic Karmakanda -->
+          <div class="skill-category-card">
+            <div class="skill-cat-header">
+              <div class="skill-cat-icon" aria-hidden="true">🔥</div>
+              <div>
+                <h3>A. Vedic Karmakanda</h3>
+                <span>Sacred Fire &amp; Altars</span>
+              </div>
+            </div>
+            <div class="skill-chips">
+              <span class="skill-chip">Agni Sthapana Vidhi</span>
+              <span class="skill-chip">Pancha Bhu Sanskar</span>
+              <span class="skill-chip">Rangaballi preparation</span>
+              <span class="skill-chip">Swastivachana</span>
+              <span class="skill-chip">Ashta Dikpala Pujan</span>
+              <span class="skill-chip">Agni Sanskara</span>
+              <span class="skill-chip">Patra Sadhana</span>
+              <span class="skill-chip">Brahma, Vishnu and Prajapati Pujanam</span>
+              <span class="skill-chip">Agni Pujanam and Agni Prarthana</span>
+              <span class="skill-chip">Brahman Baran</span>
+              <span class="skill-chip">Punyahavachan</span>
+              <span class="skill-chip">Deepa, Kalasha and Ganesh Pujan</span>
+              <span class="skill-chip">Chatushshashti Havan-related procedures</span>
+            </div>
+          </div>
+
+          <!-- Category B: Hindu Samskara -->
+          <div class="skill-category-card">
+            <div class="skill-cat-header">
+              <div class="skill-cat-icon" aria-hidden="true">🪷</div>
+              <div>
+                <h3>B. Hindu Samskara</h3>
+                <span>Shodasha Samskara (16 Hindu Rites)</span>
+              </div>
+            </div>
+            <div class="skill-chips">
+              <span class="skill-chip">Shodasha Samskara (16 Hindu rites)</span>
+              <span class="skill-chip">Garbhadhana</span>
+              <span class="skill-chip">Pumsavana</span>
+              <span class="skill-chip">Simantonnayana</span>
+              <span class="skill-chip">Jatakarma</span>
+              <span class="skill-chip">Namakarana</span>
+              <span class="skill-chip">Nishkramana</span>
+              <span class="skill-chip">Annaprashana</span>
+              <span class="skill-chip">Chudakarana</span>
+              <span class="skill-chip">Karnavedha</span>
+              <span class="skill-chip">Vidyarambha</span>
+              <span class="skill-chip">Upanayana</span>
+              <span class="skill-chip">Vedarambha</span>
+              <span class="skill-chip">Keshanta</span>
+              <span class="skill-chip">Samavartana</span>
+              <span class="skill-chip">Vivaha</span>
+            </div>
+          </div>
+
+          <!-- Category C: Religious Ceremonies -->
+          <div class="skill-category-card">
+            <div class="skill-cat-header">
+              <div class="skill-cat-icon" aria-hidden="true">🪔</div>
+              <div>
+                <h3>C. Religious Ceremonies</h3>
+                <span>Nepali Hindu Community Rituals</span>
+              </div>
+            </div>
+            <div class="skill-chips">
+              <span class="skill-chip">Shraddha Karma</span>
+              <span class="skill-chip">Ekoddishta Shraddha</span>
+              <span class="skill-chip">Parvana Shraddha</span>
+              <span class="skill-chip">Pitru Tarpan</span>
+              <span class="skill-chip">Satyanarayan Puja</span>
+              <span class="skill-chip">Rudrabhishek / Rudri</span>
+              <span class="skill-chip">Navagraha Shanti</span>
+              <span class="skill-chip">Griha Pravesh</span>
+              <span class="skill-chip">Vastu Shanti</span>
+              <span class="skill-chip">Vivaha Karma</span>
+              <span class="skill-chip">Janmotsav</span>
+              <span class="skill-chip">Annaprashan</span>
+              <span class="skill-chip">Namakaran</span>
+              <span class="skill-chip">Various Nepali Hindu community rituals</span>
+            </div>
+          </div>
+
+          <!-- Category D: Astrology and Sanskrit Knowledge -->
+          <div class="skill-category-card">
+            <div class="skill-cat-header">
+              <div class="skill-cat-icon" aria-hidden="true">📜</div>
+              <div>
+                <h3>D. Astrology and Sanskrit Knowledge</h3>
+                <span>Jyotisha, Panchang &amp; Shastra</span>
+              </div>
+            </div>
+            <div class="skill-chips">
+              <span class="skill-chip">Kundali Preparation</span>
+              <span class="skill-chip">Kundali Matching</span>
+              <span class="skill-chip">Faladesh</span>
+              <span class="skill-chip">Muhurta</span>
+              <span class="skill-chip">Panchang Understanding</span>
+              <span class="skill-chip">Sanskrit Mantra and Shloka Recitation</span>
+              <span class="skill-chip">Vedic and Puranic Text Studies</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         AGNI STHAPANA VIDHI – SPECIAL SIGNATURE FEATURE
+         ====================================================================== -->
+    <section id="agni-vidhi" class="agni-section reveal">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-badge">🔥 <span data-i18n="badge_agni">Signature Vedic Specialization</span></span>
+          <h2 class="section-title">AGNI STHAPANA VIDHI – Traditional Nepali Vedic Method</h2>
+          <div class="section-divider">
+            <span class="line"></span>
+            <span class="symbol">ॐ</span>
+            <span class="line"></span>
+          </div>
+          <p class="section-subtitle" data-i18n="agni_sub">
+            A systematic Vedic ritual procedure performed before sacred Havan and Yajna.
+          </p>
+        </div>
+
+        <div class="agni-intro-box">
+          <p data-i18n="agni_intro">
+            Agni Sthapana is a systematic Vedic ritual procedure performed before sacred Havan and Yajna, sanctifying the sacred fire altar (Kunda/Sthandila), directional guardians, ritual vessels, and presiding deities in sequential order.
+          </p>
+        </div>
+
+        <div class="agni-flow-grid">
+          <div class="agni-step-card">
+            <div class="agni-step-num">01</div>
+            <div class="agni-step-body">
+              <span class="agni-step-icon" aria-hidden="true">🌍</span>
+              <div class="agni-step-title">Pancha Bhu Sanskar</div>
+            </div>
+          </div>
+
+          <div class="agni-step-card">
+            <div class="agni-step-num">02</div>
+            <div class="agni-step-body">
+              <span class="agni-step-icon" aria-hidden="true">✳️</span>
+              <div class="agni-step-title">Rangaballi Nirmana with Swastivachana</div>
+            </div>
+          </div>
+
+          <div class="agni-step-card">
+            <div class="agni-step-num">03</div>
+            <div class="agni-step-body">
+              <span class="agni-step-icon" aria-hidden="true">🧭</span>
+              <div class="agni-step-title">Ashta Dikshu Pujanam</div>
+            </div>
+          </div>
+
+          <div class="agni-step-card">
+            <div class="agni-step-num">04</div>
+            <div class="agni-step-body">
+              <span class="agni-step-icon" aria-hidden="true">🔥</span>
+              <div class="agni-step-title">Agni Sanskara</div>
+            </div>
+          </div>
+
+          <div class="agni-step-card">
+            <div class="agni-step-num">05</div>
+            <div class="agni-step-body">
+              <span class="agni-step-icon" aria-hidden="true">🥣</span>
+              <div class="agni-step-title">Patra Sadhanam</div>
+            </div>
+          </div>
+
+          <div class="agni-step-card">
+            <div class="agni-step-num">06</div>
+            <div class="agni-step-body">
+              <span class="agni-step-icon" aria-hidden="true">🪷</span>
+              <div class="agni-step-title">Brahma, Vishnu and Prajapati Pujanam</div>
+            </div>
+          </div>
+
+          <div class="agni-step-card">
+            <div class="agni-step-num">07</div>
+            <div class="agni-step-body">
+              <span class="agni-step-icon" aria-hidden="true">🪔</span>
+              <div class="agni-step-title">Agni Pujanam</div>
+            </div>
+          </div>
+
+          <div class="agni-step-card">
+            <div class="agni-step-num">08</div>
+            <div class="agni-step-body">
+              <span class="agni-step-icon" aria-hidden="true">🙏</span>
+              <div class="agni-step-title">Agni Prarthana</div>
+            </div>
+          </div>
+
+          <div class="agni-step-card">
+            <div class="agni-step-num">09</div>
+            <div class="agni-step-body">
+              <span class="agni-step-icon" aria-hidden="true">🧣</span>
+              <div class="agni-step-title">Brahman Baran</div>
+            </div>
+          </div>
+
+          <div class="agni-step-card">
+            <div class="agni-step-num">10</div>
+            <div class="agni-step-body">
+              <span class="agni-step-icon" aria-hidden="true">💦</span>
+              <div class="agni-step-title">Punyahavachan</div>
+            </div>
+          </div>
+
+          <div class="agni-step-card">
+            <div class="agni-step-num">11</div>
+            <div class="agni-step-body">
+              <span class="agni-step-icon" aria-hidden="true">🕯️</span>
+              <div class="agni-step-title">Deepa Pujan</div>
+            </div>
+          </div>
+
+          <div class="agni-step-card">
+            <div class="agni-step-num">12</div>
+            <div class="agni-step-body">
+              <span class="agni-step-icon" aria-hidden="true">🏺</span>
+              <div class="agni-step-title">Kalasha Pujan</div>
+            </div>
+          </div>
+
+          <div class="agni-step-card">
+            <div class="agni-step-num">13</div>
+            <div class="agni-step-body">
+              <span class="agni-step-icon" aria-hidden="true">🐘</span>
+              <div class="agni-step-title">Ganesh Pujan</div>
+            </div>
+          </div>
+
+          <div class="agni-step-card">
+            <div class="agni-step-num">14</div>
+            <div class="agni-step-body">
+              <span class="agni-step-icon" aria-hidden="true">✨</span>
+              <div class="agni-step-title">Havan and associated Vedic procedures</div>
+            </div>
+          </div>
+        </div>
+
+        <p class="agni-note" data-i18n="agni_note">
+          Note: Sequence reflects the traditional Nepali Vedic Karmakanda framework practiced; specific regional paddhatis may observe local variations.
+        </p>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         PRACTICAL RELIGIOUS EXPERIENCE
+         ====================================================================== -->
+    <section id="experience" class="reveal">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-badge">❖ <span data-i18n="badge_exp">Ritual Practice</span></span>
+          <h2 class="section-title" data-i18n="exp_heading">Practical Religious Experience</h2>
+          <div class="section-divider">
+            <span class="line"></span>
+            <span class="symbol">卐</span>
+            <span class="line"></span>
+          </div>
+          <p class="section-subtitle" data-i18n="exp_sub">
+            Practical involvement in traditional Nepali Hindu Karmakanda and religious ceremonies, including Agni Sthapana, Havan, Shraddha, Satyanarayan Puja, Rudri, Samskara, and community-based Hindu rituals.
+          </p>
+        </div>
+
+        <div class="exp-grid">
+          <div class="exp-card">
+            <div class="exp-icon" aria-hidden="true">🕉️</div>
+            <h3>Vedic Ritual Performance</h3>
+            <p>Disciplined execution of foundational Nepali Karmakanda procedures including Sankalpa, Kalasha Sthapana, Punyahavachan, and Swastivachana.</p>
+          </div>
+
+          <div class="exp-card">
+            <div class="exp-icon" aria-hidden="true">🔥</div>
+            <h3>Havan and Yajna Procedures</h3>
+            <p>Complete Agni Sthapana Vidhi, altar preparation, Patra Sadhana, and sacred fire oblations conducted according to traditional paddhati.</p>
+          </div>
+
+          <div class="exp-card">
+            <div class="exp-icon" aria-hidden="true">🌾</div>
+            <h3>Shraddha and Pitru Karma</h3>
+            <p>Observance of Ekoddishta Shraddha, Parvana Shraddha, and Pitru Tarpan with reverence and adherence to ancestral rites.</p>
+          </div>
+
+          <div class="exp-card">
+            <div class="exp-icon" aria-hidden="true">🪷</div>
+            <h3>Shodasha Samskara</h3>
+            <p>Conducting traditional Hindu life-cycle sacraments from Namakaran and Annaprashana to Upanayana and Vivaha.</p>
+          </div>
+
+          <div class="exp-card">
+            <div class="exp-icon" aria-hidden="true">🪔</div>
+            <h3>Hindu Religious Ceremonies</h3>
+            <p>Leading household and community pujas including Satyanarayan Puja, Rudri, Navagraha Shanti, Griha Pravesh, and Vastu Shanti.</p>
+          </div>
+
+          <div class="exp-card">
+            <div class="exp-icon" aria-hidden="true">📿</div>
+            <h3>Sanskrit Mantra Recitation</h3>
+            <p>Clear pronunciation and rhythmic chanting of Vedic mantras, Puranic shlokas, and devotional stotras during ceremonies.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         GRANTHAS & SPIRITUAL STUDIES
+         ====================================================================== -->
+    <section id="granthas" class="granthas-section reveal">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-badge">❖ <span data-i18n="badge_granthas">Scriptural Foundation</span></span>
+          <h2 class="section-title" data-i18n="granthas_heading">Granthas &amp; Spiritual Studies</h2>
+          <div class="section-divider">
+            <span class="line"></span>
+            <span class="symbol">ॐ</span>
+            <span class="line"></span>
+          </div>
+          <p class="section-subtitle" data-i18n="granthas_sub">
+            Sacred texts and classical disciplines informing authentic ritual practice and spiritual guidance.
+          </p>
+        </div>
+
+        <div class="granthas-grid">
+          <div class="grantha-card">
+            <div class="grantha-sanskrit">श्रीमद्भागवत महापुराणम्</div>
+            <h3>Shreemad Bhagavata Mahapurana</h3>
+            <p>Studied during two years of traditional religious education in Vrindavan, focusing on devotion, dharma, and Puranic narrative.</p>
+          </div>
+
+          <div class="grantha-card">
+            <div class="grantha-sanskrit">वैदिक वाङ्मयम्</div>
+            <h3>Vedic Literature</h3>
+            <p>Study of foundational Vedic mantras, Suktas, and liturgical hymns applied in sacred Yajna and Samskara ceremonies.</p>
+          </div>
+
+          <div class="grantha-card">
+            <div class="grantha-sanskrit">पुराण साहित्यम्</div>
+            <h3>Puranic Literature</h3>
+            <p>Engagement with classical Puranic texts illuminating Hindu cosmology, vrata traditions, and sacred observances.</p>
+          </div>
+
+          <div class="grantha-card">
+            <div class="grantha-sanskrit">संस्कृत मन्त्राः स्तोत्राणि च</div>
+            <h3>Sanskrit Mantras and Stotras</h3>
+            <p>Memorization and accurate phonetic recitation of traditional stotras, peace invocations, and deity worship mantras.</p>
+          </div>
+
+          <div class="grantha-card">
+            <div class="grantha-sanskrit">धर्मशास्त्रं कर्मकाण्डञ्च</div>
+            <h3>Hindu Dharma and Karmakanda Texts</h3>
+            <p>Practical study of Nepali Karmakanda paddhatis governing domestic rituals, Havan, Shraddha, and Samskara procedures.</p>
+          </div>
+
+          <div class="grantha-card">
+            <div class="grantha-sanskrit">ज्योतिषं कुण्डली विज्ञानम्</div>
+            <h3>Kundali and Jyotisha Studies</h3>
+            <p>Traditional training in birth-chart (Kundali) preparation, compatibility matching, Panchang reading, Muhurta, and Faladesh.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         RITUALS AND SERVICES
+         ====================================================================== -->
+    <section id="services" class="reveal">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-badge">❖ <span data-i18n="badge_services">Sacred Offerings</span></span>
+          <h2 class="section-title" data-i18n="services_heading">Rituals &amp; Services</h2>
+          <div class="section-divider">
+            <span class="line"></span>
+            <span class="symbol">卐</span>
+            <span class="line"></span>
+          </div>
+          <p class="section-subtitle" data-i18n="services_sub">
+            Available for household, family, and community Hindu rituals across Kathmandu and surrounding areas.
+          </p>
+        </div>
+
+        <div class="services-grid" id="servicesGrid">
+          <!-- Service cards rendered cleanly from structured JS data so every card has consistent WhatsApp & booking links -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         GALLERY SECTION
+         ====================================================================== -->
+    <section id="gallery" class="gallery-section reveal">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-badge">❖ <span data-i18n="badge_gallery">Visual Archive</span></span>
+          <h2 class="section-title" data-i18n="gallery_heading">Ritual &amp; Ceremony Gallery</h2>
+          <div class="section-divider">
+            <span class="line"></span>
+            <span class="symbol">ॐ</span>
+            <span class="line"></span>
+          </div>
+          <p class="section-subtitle" data-i18n="gallery_sub">
+            Categorized visual placeholders ready to be replaced with your authentic ceremony photographs.
+          </p>
+        </div>
+
+        <div class="gallery-filters" role="tablist" aria-label="Gallery Categories">
+          <button type="button" class="filter-btn active" data-filter="all">All</button>
+          <button type="button" class="filter-btn" data-filter="havan">Havan &amp; Agni Sthapana</button>
+          <button type="button" class="filter-btn" data-filter="shraddha">Shraddha Karma</button>
+          <button type="button" class="filter-btn" data-filter="satyanarayan">Satyanarayan Puja</button>
+          <button type="button" class="filter-btn" data-filter="rudri">Rudri</button>
+          <button type="button" class="filter-btn" data-filter="samskara">Shodasha Samskara</button>
+          <button type="button" class="filter-btn" data-filter="ceremonies">Traditional Hindu Ceremonies</button>
+        </div>
+
+        <div class="gallery-grid" id="galleryGrid">
+          <!-- Gallery items populated by JS with clean SVG ritual illustrations & easy image replacement -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         CONTACT SECTION
+         ====================================================================== -->
+    <section id="contact" class="reveal">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-badge">❖ <span data-i18n="badge_contact">Connect &amp; Inquire</span></span>
+          <h2 class="section-title" data-i18n="contact_heading">Contact &amp; Ritual Inquiry</h2>
+          <div class="section-divider">
+            <span class="line"></span>
+            <span class="symbol">卐</span>
+            <span class="line"></span>
+          </div>
+          <p class="section-subtitle" data-i18n="contact_sub">
+            Reach out via phone, WhatsApp, or the inquiry form to discuss Muhurta, Kundali, or upcoming ceremonies.
+          </p>
+        </div>
+
+        <div class="contact-grid">
+          <!-- Left Column: Direct Details -->
+          <div class="contact-info-card">
+            <h3 style="font-size: 1.45rem; margin-bottom: 0.4rem;" data-i18n="contact_card_title">Direct Contact Information</h3>
+            <p style="font-size: 0.92rem; color: var(--text-secondary);" data-i18n="contact_card_desc">
+              Available for consultations and traditional Vedic ceremonies in Kathmandu, Nepal.
+            </p>
+
+            <div class="contact-list">
+              <div class="contact-row">
+                <div class="contact-row-icon" aria-hidden="true">👤</div>
+                <div>
+                  <div class="contact-row-label">Name</div>
+                  <div class="contact-row-val">Gagan Acharya</div>
+                </div>
+              </div>
+
+              <div class="contact-row">
+                <div class="contact-row-icon" aria-hidden="true">📍</div>
+                <div>
+                  <div class="contact-row-label">Address</div>
+                  <div class="contact-row-val">Bansbari-3, Kathmandu, Nepal</div>
+                </div>
+              </div>
+
+              <div class="contact-row">
+                <div class="contact-row-icon" aria-hidden="true">📞</div>
+                <div>
+                  <div class="contact-row-label">Mobile / WhatsApp</div>
+                  <div class="contact-row-val">+977 9869113809</div>
+                </div>
+              </div>
+
+              <div class="contact-row">
+                <div class="contact-row-icon" aria-hidden="true">✉️</div>
+                <div>
+                  <div class="contact-row-label">Email (Editable Configuration)</div>
+                  <div class="contact-row-val" id="displayEmail">acharyagagan5002gmail.com</div>
+                  <span class="email-note">
+                    Note: Supplied email appears to be missing "@". Update <code>SITE_CONFIG.email</code> in index.html once confirmed.
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            <div class="contact-quick-btns">
+              <a href="https://wa.me/9779869113809?text=Namaste%20Gagan%20Acharya%20ji,%20I%20would%20like%20to%20inquire%20about%20a%20Vedic%20ritual%20ceremony." target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp">
+                <span>💬</span>
+                <span>WhatsApp (+977 9869113809)</span>
+              </a>
+              <a href="tel:+9779869113809" class="btn btn-gold">
+                <span>📞</span>
+                <span>Call Now</span>
+              </a>
+              <a href="#contact" id="emailActionBtn" class="btn btn-outline" title="Enable after confirming valid email address">
+                <span>✉️</span>
+                <span>Email (Confirm Address)</span>
+              </a>
+            </div>
+
+            <div class="location-box">
+              <strong style="display:block; font-size: 0.9rem; margin-bottom: 0.25rem;">📍 Location: Bansbari-3, Kathmandu, Nepal</strong>
+              <p style="font-size: 0.84rem; color: var(--text-secondary); margin-bottom: 0.65rem;">
+                Serving households across Bansbari, Maharajgunj, Budhanilkantha, and Kathmandu Valley.
+              </p>
+              <a href="https://www.google.com/maps/search/?api=1&query=Bansbari-3,+Kathmandu,+Nepal" target="_blank" rel="noopener noreferrer" style="font-size: 0.84rem; font-weight: 700; color: var(--saffron);">
+                Open Bansbari-3, Kathmandu in Google Maps →
+              </a>
+            </div>
+
+            <div class="social-row" aria-label="Social Media Placeholders">
+              <a href="#contact" class="social-pill" onclick="event.preventDefault(); alert('Replace with your official Facebook profile URL in index.html');">Facebook (Placeholder)</a>
+              <a href="#contact" class="social-pill" onclick="event.preventDefault(); alert('Replace with your official YouTube channel URL in index.html');">YouTube (Placeholder)</a>
+              <a href="#contact" class="social-pill" onclick="event.preventDefault(); alert('Replace with your official Instagram handle URL in index.html');">Instagram (Placeholder)</a>
+            </div>
+          </div>
+
+          <!-- Right Column: Interactive Inquiry Form -->
+          <div class="contact-form-card">
+            <h3 style="font-size: 1.45rem; margin-bottom: 0.4rem;" data-i18n="form_title">Send a Ritual Inquiry</h3>
+            <p style="font-size: 0.92rem; color: var(--text-secondary); margin-bottom: 1.4rem;" data-i18n="form_desc">
+              Fill out the details below to prepare a direct WhatsApp inquiry message (no backend server required).
+            </p>
+
+            <form id="inquiryForm">
+              <div class="form-row-2">
+                <div class="form-group">
+                  <label for="senderName">Your Full Name *</label>
+                  <input type="text" id="senderName" class="form-control" placeholder="e.g., Hari Prasad Sharma" required />
+                </div>
+                <div class="form-group">
+                  <label for="senderPhone">Phone / WhatsApp Number *</label>
+                  <input type="tel" id="senderPhone" class="form-control" placeholder="e.g., 98XXXXXXXX" required />
+                </div>
+              </div>
+
+              <div class="form-row-2">
+                <div class="form-group">
+                  <label for="ritualSelect">Select Ritual / Service *</label>
+                  <select id="ritualSelect" class="form-control" required>
+                    <option value="">-- Choose a Ritual --</option>
+                    <option value="Agni Sthapana and Havan">Agni Sthapana and Havan</option>
+                    <option value="Shraddha and Pitru Tarpan">Shraddha and Pitru Tarpan</option>
+                    <option value="Satyanarayan Puja">Satyanarayan Puja</option>
+                    <option value="Rudri and Rudrabhishek">Rudri and Rudrabhishek</option>
+                    <option value="Vivaha Sanskara">Vivaha Sanskara</option>
+                    <option value="Griha Pravesh">Griha Pravesh</option>
+                    <option value="Vastu Shanti">Vastu Shanti</option>
+                    <option value="Namakaran">Namakaran</option>
+                    <option value="Annaprashan">Annaprashan</option>
+                    <option value="Janmotsav">Janmotsav</option>
+                    <option value="Upanayana">Upanayana</option>
+                    <option value="Shodasha Samskara">Shodasha Samskara</option>
+                    <option value="Navagraha Shanti">Navagraha Shanti</option>
+                    <option value="Kundali Preparation and Matching">Kundali Preparation and Matching</option>
+                    <option value="Muhurta Consultation">Muhurta Consultation</option>
+                  </select>
+                </div>
+
+                <div class="form-group">
+                  <label for="preferredDate">Preferred Date (BS or AD)</label>
+                  <input type="date" id="preferredDate" class="form-control" />
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="senderMessage">Location &amp; Additional Details *</label>
+                <textarea id="senderMessage" rows="4" class="form-control" placeholder="Mention your ceremony location in Kathmandu, Gotra/purpose if relevant, or specific questions..." required></textarea>
+              </div>
+
+              <button type="submit" class="btn btn-gold" style="width: 100%;">
+                <span>💬</span>
+                <span>Send Inquiry via WhatsApp (+977 9869113809)</span>
+              </button>
+
+              <div id="formFeedback" class="form-feedback" role="status"></div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
 
-  <!-- ================================================================
-       MODAL FOR PROJECT PREVIEWS
-       ================================================================ -->
-  <div class="modal" id="projectModal" role="dialog" aria-modal="true" aria-labelledby="projectTitle">
-    <div class="modal-dialog">
-      <div class="modal-head">
-        <h3 id="projectTitle">Project</h3>
-        <button class="btn ghost" id="closeModal" aria-label="Close">Close</button>
-      </div>
-      <div class="modal-body">
-        <img id="projectImg" src="" alt="Project preview" style="border-radius:12px; border:1px solid var(--line); margin-bottom:12px;" />
-        <p id="projectDesc" class="muted"></p>
-        <div id="projectStack" class="badges" aria-label="Tech stack"></div>
+  <!-- ========================================================================
+       LIGHTBOX VIEWER
+       ======================================================================== -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lightboxTitle">
+    <div class="lightbox-dialog">
+      <button type="button" class="lightbox-close" id="lightboxClose" aria-label="Close Image Viewer">✕</button>
+      <div class="lightbox-media" id="lightboxMedia"></div>
+      <div class="lightbox-caption">
+        <span class="gallery-cat-tag" id="lightboxCategory"></span>
+        <h4 id="lightboxTitle" style="font-family: 'Cinzel', serif; font-size: 1.15rem; margin-bottom: 0.3rem;"></h4>
+        <p id="lightboxDesc" style="font-size: 0.9rem; color: var(--text-secondary);"></p>
       </div>
     </div>
   </div>
 
-  <!-- ================================================================
-       TOAST
-       ================================================================ -->
-  <div role="status" id="toast" style="position:fixed;right:20px;bottom:20px;background:var(--bg-2);border:1px solid var(--line);padding:12px 14px;border-radius:12px;box-shadow:var(--shadow-1);opacity:0;transform:translateY(10px);transition:.3s">Copied to clipboard</div>
+  <!-- ========================================================================
+       FOOTER
+       ======================================================================== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="nav-logo" style="margin-bottom: 0.9rem;">
+            <span class="logo-om">ॐ</span>
+            <span class="logo-text">
+              <span class="logo-name" style="color: #FFF8E7;">GAGAN ACHARYA</span>
+              <span class="logo-sub" style="color: #F5C542;">Vedic Ritual Specialist</span>
+            </span>
+          </div>
+          <p>
+            Vedic Ritual Specialist | Hindu Brahmin | Traditional Nepali Karmakanda Practitioner based in Bansbari-3, Kathmandu, Nepal.
+          </p>
+        </div>
 
-  <!-- ================================================================
-       SCRIPTS
-       ================================================================ -->
+        <div>
+          <h4>Quick Navigation</h4>
+          <ul>
+            <li><a href="#about">About Me</a></li>
+            <li><a href="#education">Education Journey</a></li>
+            <li><a href="#expertise">Expertise &amp; Skills</a></li>
+            <li><a href="#agni-vidhi">Agni Sthapana Vidhi</a></li>
+            <li><a href="#services">Rituals &amp; Services</a></li>
+            <li><a href="#gallery">Ceremony Gallery</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4>Contact Details</h4>
+          <ul>
+            <li>Bansbari-3, Kathmandu, Nepal</li>
+            <li><a href="tel:+9779869113809">Mobile: +977 9869113809</a></li>
+            <li><a href="https://wa.me/9779869113809" target="_blank" rel="noopener noreferrer">WhatsApp: +977 9869113809</a></li>
+            <li>Email: acharyagagan5002gmail.com (Editable)</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© <span id="currentYear"></span> GAGAN ACHARYA. All Rights Reserved.</span>
+        <span class="devanagari">॥ सर्वे भवन्तु सुखिनः सर्वे सन्तु निरामयाः ॥</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scroll to Top Button -->
+  <button type="button" class="scroll-top" id="scrollTopBtn" aria-label="Scroll to Top">↑</button>
+
+  <!-- ========================================================================
+       VANILLA JAVASCRIPT (DATA, INTERACTIVITY, PHOTO UPLOADER, I18N, THEME)
+       ======================================================================== -->
   <script>
-    // =============================================================
-    // Utilities
-    // =============================================================
-    const $ = (sel, root=document) => root.querySelector(sel);
-    const $$ = (sel, root=document) => Array.from(root.querySelectorAll(sel));
-    function toast(msg){ const el = $('#toast'); el.textContent = msg; el.style.opacity = '1'; el.style.transform = 'translateY(0)'; setTimeout(()=>{ el.style.opacity='0'; el.style.transform='translateY(10px)'; }, 1600); }
+    /**
+     * EDITABLE SITE CONFIGURATION
+     * Replace profilePhotoUrl, email, or gallery image paths below whenever desired.
+     */
+    const SITE_CONFIG = {
+      name: "Gagan Acharya",
+      whatsappNumber: "9779869113809",
+      phoneDisplay: "+977 9869113809",
+      // Supplied email appears incomplete (missing '@'). Update below once confirmed:
+      email: "acharyagagan5002gmail.com",
+      emailVerified: false,
+      // Set a direct file path here (e.g., "./gagan-photo.jpg") or upload live via the website button:
+      profilePhotoUrl: ""
+    };
 
-    // =============================================================
-    // Year
-    // =============================================================
-    $('#year').textContent = new Date().getFullYear();
-
-    // =============================================================
-    // Theme toggle with localStorage
-    // =============================================================
-    const themeBtn = $('#themeBtn');
-    const root = document.documentElement;
-    const THEME_KEY = 'pref-theme';
-    function setTheme(mode){
-      if(mode === 'light'){
-        root.style.colorScheme = 'light';
-        localStorage.setItem(THEME_KEY, 'light');
-      } else if(mode === 'dark'){
-        root.style.colorScheme = 'dark';
-        localStorage.setItem(THEME_KEY, 'dark');
-      } else {
-        localStorage.removeItem(THEME_KEY);
+    /* 1. SERVICES DATA (15 Requested Rituals & Services) */
+    const SERVICES_DATA = [
+      {
+        title: "Agni Sthapana and Havan",
+        sanskrit: "अग्निस्थापना एवं हवन",
+        icon: "🔥",
+        desc: "Complete traditional Nepali Vedic Agni Sthapana Vidhi, altar consecration, and sacred Havan offerings for auspicious occasions."
+      },
+      {
+        title: "Shraddha and Pitru Tarpan",
+        sanskrit: "श्राद्ध एवं पितृ तर्पण",
+        icon: "🌾",
+        desc: "Respectful performance of Ekoddishta Shraddha, Parvana Shraddha, and Pitru Tarpan honoring ancestral lineage."
+      },
+      {
+        title: "Satyanarayan Puja",
+        sanskrit: "सत्यनारायण पूजा",
+        icon: "🪷",
+        desc: "Sacred worship of Lord Satyanarayan with Kalasha Sthapana, Katha recitation, and Havan for family harmony and gratitude."
+      },
+      {
+        title: "Rudri and Rudrabhishek",
+        sanskrit: "रुद्री एवं रुद्राभिषेक",
+        icon: "🔱",
+        desc: "Vedic Rudra path and sacred abhishekam dedicated to Lord Shiva for peace, well-being, and spiritual purification."
+      },
+      {
+        title: "Vivaha Sanskara",
+        sanskrit: "विवाह संस्कार",
+        icon: "💍",
+        desc: "Traditional Hindu wedding rites conducted with authentic Nepali Vedic mantras, Kanyadan, Panigrahana, and Saptapadi."
+      },
+      {
+        title: "Griha Pravesh",
+        sanskrit: "गृह प्रवेश पूजा",
+        icon: "🏡",
+        desc: "Auspicious housewarming ceremony invoking divine blessings, peace, and prosperity before entering a new residence."
+      },
+      {
+        title: "Vastu Shanti",
+        sanskrit: "वास्तु शान्ति",
+        icon: "🧭",
+        desc: "Traditional Vedic pacification and directional harmonization rituals for homes, offices, and newly constructed spaces."
+      },
+      {
+        title: "Namakaran",
+        sanskrit: "नामकरण संस्कार",
+        icon: "👶",
+        desc: "Sacred naming ceremony for newborns aligned with Nakshatra, Panchang, and traditional Hindu family customs."
+      },
+      {
+        title: "Annaprashan",
+        sanskrit: "अन्नप्राशन (पास्नी)",
+        icon: "🍚",
+        desc: "Traditional first solid-food feeding ceremony (Pasni) blessed with Vedic mantras for the child's health and growth."
+      },
+      {
+        title: "Janmotsav",
+        sanskrit: "जन्मोत्सव पूजा",
+        icon: "🎂",
+        desc: "Auspicious birthday puja, Ayushya Havan, and blessings for longevity, wisdom, and well-being."
+      },
+      {
+        title: "Upanayana",
+        sanskrit: "उपनयन (व्रतबन्ध)",
+        icon: "🧵",
+        desc: "Sacred thread initiation ceremony (Bratabandha) marking spiritual discipline and Vedic learning."
+      },
+      {
+        title: "Shodasha Samskara",
+        sanskrit: "षोडश संस्कार",
+        icon: "🕉️",
+        desc: "Comprehensive performance of the sixteen traditional Hindu life-cycle sacraments according to Vedic paddhati."
+      },
+      {
+        title: "Navagraha Shanti",
+        sanskrit: "नवग्रह शान्ति",
+        icon: "🪐",
+        desc: "Vedic pacification puja and Havan dedicated to the nine celestial grahas for balance and auspiciousness."
+      },
+      {
+        title: "Kundali Preparation and Matching",
+        sanskrit: "कुण्डली निर्माण एवं मिलान",
+        icon: "📜",
+        desc: "Traditional Janma Kundali preparation, astrological interpretation (Faladesh), and marriage compatibility matching."
+      },
+      {
+        title: "Muhurta Consultation",
+        sanskrit: "शुभ मुहूर्त परामर्श",
+        icon: "⏳",
+        desc: "Panchang-based selection of auspicious dates and timings for weddings, Griha Pravesh, Samskaras, and new ventures."
       }
-    }
-    const saved = localStorage.getItem(THEME_KEY);
-    if(saved) setTheme(saved);
-    themeBtn?.addEventListener('click', () => {
-      const next = (localStorage.getItem(THEME_KEY) === 'dark') ? 'light' : 'dark';
-      setTheme(next);
-      toast('Theme: ' + next);
-    });
+    ];
 
-    // =============================================================
-    // Mobile menu
-    // =============================================================
-    const menuBtn = $('#menuBtn');
-    const mobileNav = $('#mobileNav');
-    menuBtn?.addEventListener('click', () => {
-      const open = mobileNav.classList.toggle('open');
-      menuBtn.setAttribute('aria-expanded', String(open));
-    });
-    // Close menu on link click
-    $$('#mobileNav a').forEach(a => a.addEventListener('click', () => { mobileNav.classList.remove('open'); menuBtn.setAttribute('aria-expanded','false'); }));
+    /* 2. GALLERY DATA (Easy to replace `imageUrl` with actual ceremony photos) */
+    const GALLERY_DATA = [
+      {
+        category: "havan",
+        categoryLabel: "Havan & Agni Sthapana",
+        title: "Vedic Agni Sthapana & Havan Kunda",
+        desc: "Placeholder: Replace with your authentic photograph of Agni Sthapana and sacred Havan ceremony.",
+        symbol: "🔥",
+        imageUrl: ""
+      },
+      {
+        category: "shraddha",
+        categoryLabel: "Shraddha Karma",
+        title: "Pitru Tarpan & Shraddha Vidhi",
+        desc: "Placeholder: Replace with your photograph representing traditional Shraddha Karma observance.",
+        symbol: "🌾",
+        imageUrl: ""
+      },
+      {
+        category: "satyanarayan",
+        categoryLabel: "Satyanarayan Puja",
+        title: "Kalasha Sthapana & Satyanarayan Katha",
+        desc: "Placeholder: Replace with your photograph from a household Satyanarayan Puja.",
+        symbol: "🪷",
+        imageUrl: ""
+      },
+      {
+        category: "rudri",
+        categoryLabel: "Rudri",
+        title: "Rudrabhishek & Vedic Path",
+        desc: "Placeholder: Replace with your photograph from a Rudri / Rudrabhishek ceremony.",
+        symbol: "🔱",
+        imageUrl: ""
+      },
+      {
+        category: "samskara",
+        categoryLabel: "Shodasha Samskara",
+        title: "Upanayana, Annaprashan & Vivaha Rites",
+        desc: "Placeholder: Replace with your photograph from Shodasha Samskara ceremonies.",
+        symbol: "🧵",
+        imageUrl: ""
+      },
+      {
+        category: "ceremonies",
+        categoryLabel: "Traditional Hindu Ceremonies",
+        title: "Griha Pravesh & Community Pujas",
+        desc: "Placeholder: Replace with your photograph from Nepali Hindu community ceremonies.",
+        symbol: "🪔",
+        imageUrl: ""
+      }
+    ];
 
-    // =============================================================
-    // Scroll‑reveal animation
-    // =============================================================
-    const io = new IntersectionObserver((entries)=>{
-      entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('show'); io.unobserve(e.target); } });
-    }, { threshold: .12 });
-    $$('.fade-in').forEach(el => io.observe(el));
+    /* 3. BILINGUAL SUPPORT (ENGLISH / NEPALI) */
+    const TRANSLATIONS = {
+      en: {
+        nav_sub: "Vedic Karmakanda",
+        nav_home: "Home",
+        nav_about: "About",
+        nav_education: "Education",
+        nav_expertise: "Expertise",
+        nav_services: "Rituals & Services",
+        nav_experience: "Experience",
+        nav_gallery: "Gallery",
+        nav_contact: "Contact",
+        nav_cta: "Contact Me",
+        hero_subtitle: "Vedic Ritual Specialist | Brahmin | Karmakanda Practitioner",
+        hero_intro: "I am a dedicated Hindu Brahmin with a strong foundation in traditional Nepali Vedic Karmakanda, Sanskrit scriptures, Hindu rituals, and religious ceremonies. My journey combines traditional Vedic knowledge with modern education and a commitment to preserving authentic Hindu traditions.",
+        hero_btn_expertise: "Explore My Expertise",
+        hero_btn_contact: "Contact Me",
+        hero_btn_profile: "Download My Profile",
+        stat_samskara: "Shodasha Samskara",
+        stat_agni: "Agni Sthapana Steps",
+        stat_vrindavan: "Vrindavan Grantha Study",
+        photo_title: "Gagan Acharya Portrait",
+        photo_desc: "Add your official identity photo here using the button below or by setting the image path in index.html.",
+        photo_upload: "Add / Replace Profile Photo",
+        photo_reset: "Reset",
+        badge_identity: "Personal Identity",
+        about_heading: "About Me",
+        about_sub: "Preserving sacred Nepali Vedic traditions with scholarship, discipline, and contemporary academic grounding.",
+        about_photo_label: "Identity & Ritual Portrait",
+        about_photo_hint: "Syncs automatically when you upload your profile photo above, or replace directly in code.",
+        about_title: "Traditional Vedic Karmakanda & Modern Academic Synergy",
+        about_p1: "I come from a Brahmin background and have dedicated myself to learning and performing traditional Hindu rituals and Vedic Karmakanda in Kathmandu, Nepal.",
+        about_p2: "My interests and professional work include Agni Sthapana Vidhi, Havan, Shraddha, Satyanarayan Puja, Rudri, Janmotsav, Shodasha Samskara, Kundali preparation, and various Hindu religious ceremonies followed by Nepali communities.",
+        about_p3: "Alongside traditional Sanskrit and religious education in Nepal and Vrindavan, I have pursued modern academic studies in computer science and management—bringing clarity, structured preparation, and punctuality to every sacred ceremony.",
+        badge_edu: "Academic & Gurukul Path",
+        edu_heading: "Education & Learning Journey",
+        edu_sub: "A balanced foundation uniting Sanskrit scripture, Jyotisha, Computer Science, and Management.",
+        badge_skills: "Core Competencies",
+        skills_heading: "Professional Expertise & Ritual Skills",
+        skills_sub: "Structured mastery across Vedic Karmakanda procedures, Shodasha Samskara, community ceremonies, and Jyotisha.",
+        badge_agni: "Signature Vedic Specialization",
+        agni_sub: "A systematic Vedic ritual procedure performed before sacred Havan and Yajna.",
+        agni_intro: "Agni Sthapana is a systematic Vedic ritual procedure performed before sacred Havan and Yajna, sanctifying the sacred fire altar (Kunda/Sthandila), directional guardians, ritual vessels, and presiding deities in sequential order.",
+        badge_exp: "Ritual Practice",
+        exp_heading: "Practical Religious Experience",
+        exp_sub: "Practical involvement in traditional Nepali Hindu Karmakanda and religious ceremonies, including Agni Sthapana, Havan, Shraddha, Satyanarayan Puja, Rudri, Samskara, and community-based Hindu rituals.",
+        badge_granthas: "Scriptural Foundation",
+        granthas_heading: "Granthas & Spiritual Studies",
+        granthas_sub: "Sacred texts and classical disciplines informing authentic ritual practice and spiritual guidance.",
+        badge_services: "Sacred Offerings",
+        services_heading: "Rituals & Services",
+        services_sub: "Available for household, family, and community Hindu rituals across Kathmandu and surrounding areas.",
+        badge_gallery: "Visual Archive",
+        gallery_heading: "Ritual & Ceremony Gallery",
+        gallery_sub: "Categorized visual placeholders ready to be replaced with your authentic ceremony photographs.",
+        badge_contact: "Connect & Inquire",
+        contact_heading: "Contact & Ritual Inquiry",
+        contact_sub: "Reach out via phone, WhatsApp, or the inquiry form to discuss Muhurta, Kundali, or upcoming ceremonies."
+      },
+      ne: {
+        nav_sub: "वैदिक कर्मकाण्ड",
+        nav_home: "गृहपृष्ठ",
+        nav_about: "परिचय",
+        nav_education: "शिक्षा",
+        nav_expertise: "दक्षता",
+        nav_services: "पूजा तथा सेवाहरू",
+        nav_experience: "अनुभव",
+        nav_gallery: "ग्यालरी",
+        nav_contact: "सम्पर्क",
+        nav_cta: "सम्पर्क गर्नुहोस्",
+        hero_subtitle: "वैदिक अनुष्ठान विशेषज्ञ | ब्राह्मण | कर्मकाण्ड अभ्यासकर्ता",
+        hero_intro: "म परम्परागत नेपाली वैदिक कर्मकाण्ड, संस्कृत शास्त्र, हिन्दू संस्कार र धार्मिक अनुष्ठानहरूमा समर्पित ब्राह्मण हुँ। मेरो यात्राले परम्परागत वैदिक ज्ञानलाई आधुनिक शिक्षा र प्रामाणिक हिन्दू परम्पराको संरक्षणसँग जोड्दछ।",
+        hero_btn_expertise: "मेरो दक्षता हेर्नुहोस्",
+        hero_btn_contact: "सम्पर्क गर्नुहोस्",
+        hero_btn_profile: "प्रोफाइल डाउनलोड / प्रिन्ट",
+        stat_samskara: "षोडश संस्कार",
+        stat_agni: "अग्निस्थापना चरणहरू",
+        stat_vrindavan: "वृन्दावन ग्रन्थ अध्ययन",
+        photo_title: "गगन आचार्यको परिचय तस्बिर",
+        photo_desc: "तलको बटन प्रयोग गरी आफ्नो आधिकारिक तस्बिर राख्नुहोस् वा index.html मा तस्बिरको पथ परिवर्तन गर्नुहोस्।",
+        photo_upload: "प्रोफाइल तस्बिर राख्नुहोस्",
+        photo_reset: "रिसेट",
+        badge_identity: "व्यक्तिगत परिचय",
+        about_heading: "मेरो परिचय",
+        about_sub: "शास्त्रीय निष्ठा, अनुशासन र आधुनिक शैक्षिक आधारका साथ पवित्र नेपाली वैदिक परम्पराको संरक्षण।",
+        about_photo_label: "परिचय तथा अनुष्ठान तस्बिर",
+        about_photo_hint: "माथि प्रोफाइल तस्बिर राखेपछि यहाँ स्वतः अद्यावधिक हुनेछ।",
+        about_title: "परम्परागत वैदिक कर्मकाण्ड र आधुनिक शिक्षाको समन्वय",
+        about_p1: "म ब्राह्मण परिवारको पृष्ठभूमिबाट आएको हुँ र काठमाडौँ, नेपालमा परम्परागत हिन्दू संस्कार तथा वैदिक कर्मकाण्डको अध्ययन र सम्पादनमा समर्पित छु।",
+        about_p2: "मेरो रुचि र व्यावसायिक कार्यमा अग्निस्थापना विधि, हवन, श्राद्ध, सत्यनारायण पूजा, रुद्री, जन्मोत्सव, षोडश संस्कार, कुण्डली निर्माण तथा नेपाली समुदायमा प्रचलित विविध धार्मिक अनुष्ठानहरू पर्दछन्।",
+        about_p3: "नेपाल र वृन्दावनमा प्राप्त परम्परागत संस्कृत र धार्मिक शिक्षासँगै मैले कम्प्युटर विज्ञान र व्यवस्थापनमा आधुनिक अध्ययन पनि अघि बढाएको छु।",
+        badge_edu: "शैक्षिक तथा गुरुकुल यात्रा",
+        edu_heading: "शिक्षा तथा अध्ययन यात्रा",
+        edu_sub: "संस्कृत शास्त्र, ज्योतिष, कम्प्युटर विज्ञान र व्यवस्थापनको सन्तुलित आधार।",
+        badge_skills: "मुख्य दक्षताहरू",
+        skills_heading: "व्यावसायिक दक्षता तथा कर्मकाण्ड सीप",
+        skills_sub: "वैदिक कर्मकाण्ड विधि, षोडश संस्कार, सामुदायिक अनुष्ठान र ज्योतिष शास्त्रमा संरचित दक्षता।",
+        badge_agni: "विशेष वैदिक विशेषता",
+        agni_sub: "पवित्र हवन र यज्ञपूर्व सम्पादन गरिने सुव्यवस्थित वैदिक अनुष्ठान प्रक्रिया।",
+        agni_intro: "अग्निस्थापना पवित्र हवन र यज्ञपूर्व सम्पादन गरिने एक सुव्यवस्थित वैदिक विधि हो, जसअन्तर्गत यज्ञकुण्ड वा स्थण्डिल, अष्टदिक्पाल, पूजापात्र तथा अधिष्ठातृ देवताहरूको क्रमबद्ध पूजन गरिन्छ।",
+        badge_exp: "व्यावहारिक अभ्यास",
+        exp_heading: "व्यावहारिक धार्मिक अनुभव",
+        exp_sub: "अग्निस्थापना, हवन, श्राद्ध, सत्यनारायण पूजा, रुद्री, संस्कार र सामुदायिक हिन्दू अनुष्ठानहरूमा व्यावहारिक संलग्नता।",
+        badge_granthas: "शास्त्रीय आधार",
+        granthas_heading: "ग्रन्थ तथा आध्यात्मिक अध्ययन",
+        granthas_sub: "प्रामाणिक अनुष्ठान र आध्यात्मिक मार्गदर्शनका आधारस्तम्भ शास्त्रहरू।",
+        badge_services: "धार्मिक सेवाहरू",
+        services_heading: "अनुष्ठान तथा सेवाहरू",
+        services_sub: "काठमाडौँ तथा आसपासका क्षेत्रमा पारिवारिक एवं सामुदायिक हिन्दू धार्मिक अनुष्ठानका लागि उपलब्ध।",
+        badge_gallery: "तस्बिर संग्रह",
+        gallery_heading: "अनुष्ठान तथा समारोह ग्यालरी",
+        gallery_sub: "आफ्ना वास्तविक धार्मिक अनुष्ठानका तस्बिरहरू राख्न मिल्ने श्रेणीबद्ध ग्यालरी।",
+        badge_contact: "सम्पर्क तथा परामर्श",
+        contact_heading: "सम्पर्क तथा अनुष्ठान सोधपुछ",
+        contact_sub: "मुहूर्त, कुण्डली वा आगामी धार्मिक अनुष्ठानका लागि फोन, ह्वाट्सएप वा फारममार्फत सम्पर्क गर्नुहोस्।"
+      }
+    };
 
-    // =============================================================
-    // Scroll‑spy for navbar
-    // =============================================================
-    const sections = ['projects','skills','experience','services','testimonials','gallery','blog','pricing','faq','contact'];
-    const navLinks = $$('.nav-links a');
-    const spIO = new IntersectionObserver((entries)=>{
-      entries.forEach(entry => {
-        const id = entry.target.id;
-        const link = navLinks.find(a => a.getAttribute('href') === '#' + id);
-        if(entry.isIntersecting){ navLinks.forEach(a=>a.classList.remove('active')); link?.classList.add('active'); }
+    /* ========================================================================
+       INITIALIZE DYNAMIC CONTENT & EVENT LISTENERS
+       ======================================================================== */
+    document.addEventListener("DOMContentLoaded", () => {
+      document.getElementById("currentYear").textContent = new Date().getFullYear();
+
+      // Configure email display & button safely
+      const displayEmail = document.getElementById("displayEmail");
+      const emailBtn = document.getElementById("emailActionBtn");
+      displayEmail.textContent = SITE_CONFIG.email;
+      if (SITE_CONFIG.emailVerified && SITE_CONFIG.email.includes("@")) {
+        emailBtn.href = `mailto:${SITE_CONFIG.email}`;
+        emailBtn.querySelector("span:last-child").textContent = "Email Now";
+      } else {
+        emailBtn.addEventListener("click", (e) => {
+          e.preventDefault();
+          alert("The supplied email address (" + SITE_CONFIG.email + ") appears incomplete. Please update SITE_CONFIG.email in index.html once confirmed, or connect directly via WhatsApp / Phone.");
+        });
+      }
+
+      // Render Services Cards
+      const servicesGrid = document.getElementById("servicesGrid");
+      SERVICES_DATA.forEach((srv) => {
+        const waMessage = encodeURIComponent(`Namaste Gagan Acharya ji, I would like to inquire about "${srv.title}".`);
+        const card = document.createElement("article");
+        card.className = "service-card";
+        card.innerHTML = `
+          <div class="service-banner">
+            <div class="service-emblem" aria-hidden="true">${srv.icon}</div>
+            <span class="service-sanskrit-tag">${srv.sanskrit}</span>
+          </div>
+          <div class="service-body">
+            <h3>${srv.title}</h3>
+            <p>${srv.desc}</p>
+            <div class="service-actions">
+              <a href="https://wa.me/${SITE_CONFIG.whatsappNumber}?text=${waMessage}" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp">
+                <span>💬</span>
+                <span>WhatsApp Inquiry</span>
+              </a>
+              <a href="#contact" class="select-ritual-link" data-ritual="${srv.title}" style="font-size:0.84rem; font-weight:700; color:var(--gold-primary);">
+                Book Form →
+              </a>
+            </div>
+          </div>
+        `;
+        servicesGrid.appendChild(card);
       });
-    }, { rootMargin: '-40% 0px -55% 0px' });
-    sections.forEach(id => { const el = document.getElementById(id); if(el) spIO.observe(el); });
 
-    // =============================================================
-    // Project modal (delegated)
-    // =============================================================
-    const modal = $('#projectModal');
-    const closeModal = $('#closeModal');
-    document.addEventListener('click', (e)=>{
-      const btn = e.target.closest('[data-open-modal]');
-      if(!btn) return;
-      const card = e.target.closest('.project');
-      $('#projectTitle').textContent = card.dataset.title;
-      $('#projectDesc').textContent = card.dataset.desc;
-      $('#projectImg').src = card.dataset.img;
-      const stack = (card.dataset.stack||'').split(',');
-      const wrap = $('#projectStack');
-      wrap.innerHTML = '';
-      stack.forEach(s => { const span = document.createElement('span'); span.className = 'badge'; span.textContent = s.trim(); wrap.appendChild(span); });
-      modal.classList.add('open');
-    });
-    closeModal?.addEventListener('click', ()=> modal.classList.remove('open'));
-    modal?.addEventListener('click', (e)=>{ if(e.target === modal) modal.classList.remove('open'); });
-    document.addEventListener('keydown', (e)=>{ if(e.key === 'Escape') modal.classList.remove('open'); });
+      // Pre-select ritual in contact form when clicking "Book Form"
+      document.querySelectorAll(".select-ritual-link").forEach((link) => {
+        link.addEventListener("click", () => {
+          const ritual = link.getAttribute("data-ritual");
+          const select = document.getElementById("ritualSelect");
+          if (select) select.value = ritual;
+        });
+      });
 
-    // =============================================================
-    // FAQ toggles (click and keyboard)
-    // =============================================================
-    $$('.faq .q').forEach(q => {
-      q.addEventListener('click', ()=> q.parentElement.classList.toggle('open'));
-      q.addEventListener('keydown', (e)=>{ if(e.key==='Enter' || e.key===' '){ e.preventDefault(); q.parentElement.classList.toggle('open'); }});
-    });
+      // Render Gallery Items
+      const galleryGrid = document.getElementById("galleryGrid");
+      GALLERY_DATA.forEach((item, idx) => {
+        const el = document.createElement("div");
+        el.className = "gallery-item";
+        el.setAttribute("data-category", item.category);
+        el.setAttribute("tabindex", "0");
+        el.setAttribute("role", "button");
+        el.setAttribute("aria-label", `View ${item.title}`);
 
-    // =============================================================
-    // Copy email/phone on double‑click
-    // =============================================================
-    const copyMap = new Map([
-      ['mailto:acharyagagan500@gmail.com', 'Email copied'],
-      ['tel:+9779869113809', 'Phone copied']
-    ]);
-    document.addEventListener('dblclick', (e)=>{
-      const a = e.target.closest('a[href^="mailto:"], a[href^="tel:"]');
-      if(!a) return;
-      const href = a.getAttribute('href');
-      navigator.clipboard.writeText(href.replace(/^mailto:|^tel:/,''));
-      toast(copyMap.get(href) || 'Copied!');
-    });
+        const thumbHtml = item.imageUrl
+          ? `<img src="${item.imageUrl}" alt="${item.title}" />`
+          : `<div style="font-size:2.4rem; margin-bottom:0.45rem;">${item.symbol}</div>
+             <strong style="font-family:'Cinzel',serif; font-size:0.92rem; color:var(--text-primary);">${item.categoryLabel}</strong>
+             <span style="font-size:0.76rem; color:var(--text-muted); margin-top:0.2rem;">Photo Placeholder #${idx + 1}</span>`;
 
-    // =============================================================
-    // Keyboard shortcuts
-    // =============================================================
-    // g p -> go to Projects, g c -> Contact
-    const keys = new Set();
-    window.addEventListener('keydown', (e)=>{
-      keys.add(e.key.toLowerCase());
-      if(keys.has('g') && keys.has('p')){ document.getElementById('projects')?.scrollIntoView({behavior:'smooth'}); }
-      if(keys.has('g') && keys.has('c')){ document.getElementById('contact')?.scrollIntoView({behavior:'smooth'}); }
-    });
-    window.addEventListener('keyup', (e)=> keys.delete(e.key.toLowerCase()));
+        el.innerHTML = `
+          <div class="gallery-thumb">${thumbHtml}</div>
+          <div class="gallery-meta">
+            <span class="gallery-cat-tag">${item.categoryLabel}</span>
+            <h4>${item.title}</h4>
+          </div>
+        `;
 
-    // =============================================================
-    // Dynamic stat example
-    // =============================================================
-    const started = new Date('2023-01-01');
-    const years = (Date.now() - started) / (1000*60*60*24*365);
-    $('#statYears').textContent = (Math.max(2, years).toFixed(1)) + '+';
+        el.addEventListener("click", () => openLightbox(item, idx));
+        el.addEventListener("keydown", (e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            openLightbox(item, idx);
+          }
+        });
+        galleryGrid.appendChild(el);
+      });
 
-    // =============================================================
-    // Enhance form (no external services): prevent empty mailto
-    // =============================================================
-    const form = document.querySelector('form[action^="mailto:"]');
-    form?.addEventListener('submit', (e)=>{
-      const name = $('#name').value.trim();
-      const email = $('#email').value.trim();
-      const msg = $('#message').value.trim();
-      if(!name || !email || !msg){ e.preventDefault(); toast('Please fill all fields.'); }
+      // Gallery Category Filters
+      document.querySelectorAll(".filter-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll(".filter-btn").forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          const filter = btn.getAttribute("data-filter");
+          document.querySelectorAll(".gallery-item").forEach((card) => {
+            const cat = card.getAttribute("data-category");
+            card.classList.toggle("hidden", filter !== "all" && cat !== filter);
+          });
+        });
+      });
+
+      // Lightbox Controls
+      const lightbox = document.getElementById("lightbox");
+      const lightboxClose = document.getElementById("lightboxClose");
+      function openLightbox(item, idx) {
+        const media = document.getElementById("lightboxMedia");
+        if (item.imageUrl) {
+          media.innerHTML = `<img src="${item.imageUrl}" alt="${item.title}" />`;
+        } else {
+          media.innerHTML = `
+            <div style="padding: 3.5rem 2rem; text-align: center;">
+              <div style="font-size: 3.5rem; margin-bottom: 0.75rem;">${item.symbol}</div>
+              <div style="font-family: 'Cinzel', serif; font-weight: 700; font-size: 1.15rem;">${item.categoryLabel} (Placeholder #${idx + 1})</div>
+              <p style="font-size: 0.85rem; color: var(--text-muted); margin-top: 0.4rem;">Set <code>imageUrl</code> in <code>GALLERY_DATA</code> inside index.html to display your ritual photo.</p>
+            </div>
+          `;
+        }
+        document.getElementById("lightboxCategory").textContent = item.categoryLabel;
+        document.getElementById("lightboxTitle").textContent = item.title;
+        document.getElementById("lightboxDesc").textContent = item.desc;
+        lightbox.classList.add("open");
+      }
+
+      lightboxClose.addEventListener("click", () => lightbox.classList.remove("open"));
+      lightbox.addEventListener("click", (e) => {
+        if (e.target === lightbox) lightbox.classList.remove("open");
+      });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") lightbox.classList.remove("open");
+      });
+
+      // Profile Photo Upload & LocalStorage Persistence
+      const photoInput = document.getElementById("profilePhotoInput");
+      const resetPhotoBtn = document.getElementById("resetPhotoBtn");
+      const heroImg = document.getElementById("heroPortraitImg");
+      const heroPlaceholder = document.getElementById("heroPortraitPlaceholder");
+      const aboutImg = document.getElementById("aboutPortraitImg");
+      const aboutPlaceholder = document.getElementById("aboutPortraitPlaceholder");
+
+      function applyProfilePhoto(src) {
+        if (!src) {
+          heroImg.classList.remove("has-photo");
+          heroImg.removeAttribute("src");
+          heroPlaceholder.classList.remove("hidden");
+          aboutImg.classList.remove("has-photo");
+          aboutImg.removeAttribute("src");
+          aboutPlaceholder.style.display = "block";
+          resetPhotoBtn.style.display = "none";
+          return;
+        }
+        heroImg.src = src;
+        heroImg.classList.add("has-photo");
+        heroPlaceholder.classList.add("hidden");
+        aboutImg.src = src;
+        aboutImg.classList.add("has-photo");
+        aboutPlaceholder.style.display = "none";
+        resetPhotoBtn.style.display = "inline-flex";
+      }
+
+      const savedPhoto = localStorage.getItem("gagan_profile_photo") || SITE_CONFIG.profilePhotoUrl;
+      if (savedPhoto) applyProfilePhoto(savedPhoto);
+
+      photoInput.addEventListener("change", (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          const dataUrl = ev.target.result;
+          applyProfilePhoto(dataUrl);
+          try {
+            localStorage.setItem("gagan_profile_photo", dataUrl);
+          } catch (_) {
+            // Ignore quota warning for very large raw images
+          }
+        };
+        reader.readAsDataURL(file);
+      });
+
+      resetPhotoBtn.addEventListener("click", () => {
+        localStorage.removeItem("gagan_profile_photo");
+        photoInput.value = "";
+        applyProfilePhoto(SITE_CONFIG.profilePhotoUrl || "");
+      });
+
+      // Printable Profile Button
+      document.getElementById("printProfileBtn").addEventListener("click", () => {
+        window.print();
+      });
+
+      // Contact Form -> Formatted WhatsApp Message (Zero Backend Dependency)
+      document.getElementById("inquiryForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const name = document.getElementById("senderName").value.trim();
+        const phone = document.getElementById("senderPhone").value.trim();
+        const ritual = document.getElementById("ritualSelect").value;
+        const date = document.getElementById("preferredDate").value || "Not specified";
+        const msg = document.getElementById("senderMessage").value.trim();
+
+        const fullText =
+          `Namaste Gagan Acharya ji,%0A%0A` +
+          `*New Ritual Inquiry*%0A` +
+          `• *Name:* ${encodeURIComponent(name)}%0A` +
+          `• *Phone:* ${encodeURIComponent(phone)}%0A` +
+          `• *Ritual / Service:* ${encodeURIComponent(ritual)}%0A` +
+          `• *Preferred Date:* ${encodeURIComponent(date)}%0A` +
+          `• *Details:* ${encodeURIComponent(msg)}`;
+
+        const waUrl = `https://wa.me/${SITE_CONFIG.whatsappNumber}?text=${fullText}`;
+        const feedback = document.getElementById("formFeedback");
+        feedback.innerHTML = `Inquiry prepared for <strong>${name}</strong>. Opening WhatsApp (+977 9869113809)... <a href="${waUrl}" target="_blank" rel="noopener noreferrer" style="text-decoration:underline; font-weight:700;">Click here if WhatsApp did not open automatically.</a>`;
+        feedback.classList.add("show");
+        window.open(waUrl, "_blank", "noopener,noreferrer");
+      });
+
+      // Light / Dark Mode Toggle
+      const themeToggle = document.getElementById("themeToggle");
+      const themeIcon = document.getElementById("themeIcon");
+      const savedTheme = localStorage.getItem("gagan_theme") || "light";
+      document.documentElement.setAttribute("data-theme", savedTheme);
+      themeIcon.textContent = savedTheme === "dark" ? "☀️" : "🌙";
+
+      themeToggle.addEventListener("click", () => {
+        const current = document.documentElement.getAttribute("data-theme");
+        const next = current === "dark" ? "light" : "dark";
+        document.documentElement.setAttribute("data-theme", next);
+        localStorage.setItem("gagan_theme", next);
+        themeIcon.textContent = next === "dark" ? "☀️" : "🌙";
+      });
+
+      // English / Nepali Language Toggle
+      const langToggle = document.getElementById("langToggle");
+      let currentLang = "en";
+      langToggle.addEventListener("click", () => {
+        currentLang = currentLang === "en" ? "ne" : "en";
+        document.documentElement.setAttribute("data-lang", currentLang);
+        langToggle.querySelector("span").textContent = currentLang === "en" ? "नेपाली" : "English";
+        const dict = TRANSLATIONS[currentLang];
+        document.querySelectorAll("[data-i18n]").forEach((node) => {
+          const key = node.getAttribute("data-i18n");
+          if (dict[key]) node.textContent = dict[key];
+        });
+      });
+
+      // Mobile Hamburger Menu
+      const hamburgerBtn = document.getElementById("hamburgerBtn");
+      const navLinks = document.getElementById("navLinks");
+      hamburgerBtn.addEventListener("click", () => {
+        const isOpen = navLinks.classList.toggle("open");
+        hamburgerBtn.setAttribute("aria-expanded", String(isOpen));
+      });
+      navLinks.querySelectorAll("a").forEach((a) => {
+        a.addEventListener("click", () => {
+          navLinks.classList.remove("open");
+          hamburgerBtn.setAttribute("aria-expanded", "false");
+        });
+      });
+
+      // Active Nav Highlighting & Scroll-to-Top Button
+      const sections = document.querySelectorAll("main section[id]");
+      const navAnchors = document.querySelectorAll(".nav-links a");
+      const scrollTopBtn = document.getElementById("scrollTopBtn");
+
+      window.addEventListener("scroll", () => {
+        const scrollY = window.scrollY;
+        scrollTopBtn.classList.toggle("visible", scrollY > 450);
+
+        sections.forEach((sec) => {
+          const top = sec.offsetTop - 120;
+          const height = sec.offsetHeight;
+          const id = sec.getAttribute("id");
+          if (scrollY >= top && scrollY < top + height) {
+            navAnchors.forEach((a) => {
+              a.classList.toggle("active", a.getAttribute("href") === `#${id}`);
+            });
+          }
+        });
+      });
+
+      scrollTopBtn.addEventListener("click", () => {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+
+      // Smooth Scroll Reveal Observer
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("revealed");
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.1 }
+      );
+      document.querySelectorAll(".reveal").forEach((el) => observer.observe(el));
+
+      // Subtle Golden Floating Particles in Hero
+      const particlesLayer = document.getElementById("particlesLayer");
+      for (let i = 0; i < 18; i++) {
+        const p = document.createElement("span");
+        p.className = "particle";
+        const size = 4 + (i % 5) * 2;
+        p.style.width = `${size}px`;
+        p.style.height = `${size}px`;
+        p.style.left = `${(i * 5.7) % 100}%`;
+        p.style.animationDuration = `${11 + (i % 7) * 2.5}s`;
+        p.style.animationDelay = `${-(i * 1.4)}s`;
+        particlesLayer.appendChild(p);
+      }
     });
   </script>
 </body>
 </html>
 
-
-
+print("Generated index.html successfully. File size:", len(html_content), "bytes")
